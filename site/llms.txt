@@ -1,0 +1,8 @@
+# PP06 · AI-assisted audio description, English and Spanish (WCAG 2.1 SC 1.2.5)
+> AI-assisted audio description for accessibility vendors and captioning companies: descriptions drafted by AI, reviewed and approved by a person, voiced in English and Spanish, with standard and extended versions and WebVTT files.
+
+- Demo: Sintel (Blender Foundation, CC BY 3.0), excerpt 4:31. 66/66 descriptions and captions approved by a person.
+- Seconds of description over dialogue in standard mode: EN 0.0, ES 0.0.
+- Deliverables: description-only track, mixed version, extended version, WebVTT (kind="descriptions") and captions, descriptive transcript.
+- Not a compliance certificate.
+- Contact: jeremy@jeiperdservices.com · Code: https://github.com/lopezyjeremy321-gif/pp06-audiodescripcion-ia

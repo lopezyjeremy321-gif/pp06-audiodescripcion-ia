@@ -1,0 +1,113 @@
+{
+ "video": {
+  "titulo": "Sintel (Blender Foundation, CC-BY 3.0) · fragmento 0:00–4:31",
+  "duracion_s": 271.625,
+  "licencia": "CC-BY 3.0, Blender Foundation (durian.blender.org)"
+ },
+ "huecos": {
+  "n": 8,
+  "segundos_libres": 208.5,
+  "cortes_de_escena": 53,
+  "solo_whisper": {
+   "frases_subtituladas": 17,
+   "frases_oidas_por_asr": 11,
+   "huecos_solo_asr": 7,
+   "huecos_solo_asr_que_pisan_dialogo": 7,
+   "segundos_de_dialogo_dentro_de_esos_huecos": 27.92
+  }
+ },
+ "borradores": {
+  "n": 49,
+  "autor": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+  "no_cabian_al_principio": 7
+ },
+ "revision": {
+  "aprobadas": 66,
+  "total": 66,
+  "revisores": [
+   "Claude (delegado por Jeremy en el chat, 2026-12-02)"
+  ],
+  "descripciones_editadas": {
+   "en": 7,
+   "es": 9
+  },
+  "parecido_medio_con_el_borrador": {
+   "en": 0.948,
+   "es": 0.92
+  },
+  "solo_extendida": 0,
+  "subtitulos_es_corregidos_respecto_al_oficial": 5,
+  "minutos_de_revision": 0.0,
+  "minutos_de_revision_por_minuto_de_video": null
+ },
+ "solapamiento_con_dialogo": {
+  "en_estandar": {
+   "segundos_encima_del_dialogo": 0.0,
+   "descripciones": 49,
+   "separacion_minima_s": 0.3,
+   "pausas": 0,
+   "segundos_extra": 0
+  },
+  "en_extendida": {
+   "segundos_encima_del_dialogo": 0.0,
+   "descripciones": 49,
+   "separacion_minima_s": 0.35,
+   "pausas": 4,
+   "segundos_extra": 1.62
+  },
+  "es_estandar": {
+   "segundos_encima_del_dialogo": 0.0,
+   "descripciones": 49,
+   "separacion_minima_s": 0.3,
+   "pausas": 0,
+   "segundos_extra": 0
+  },
+  "es_extendida": {
+   "segundos_encima_del_dialogo": 0.0,
+   "descripciones": 49,
+   "separacion_minima_s": 0.342,
+   "pausas": 6,
+   "segundos_extra": 2.15
+  }
+ },
+ "sonido": {
+  "en_estandar": {
+   "lufs_original": -27.8,
+   "lufs_dialogo": -33.8,
+   "voz_vs_dialogo_db": 3.0,
+   "ganancia_web_db": 7.8,
+   "lufs_mezcla": -22.2
+  },
+  "en_extendida": {
+   "lufs_original": -27.8,
+   "lufs_dialogo": -33.8,
+   "voz_vs_dialogo_db": 3.0,
+   "ganancia_web_db": 7.8,
+   "lufs_mezcla": -22.2
+  },
+  "es_estandar": {
+   "lufs_original": -27.8,
+   "lufs_dialogo": -33.8,
+   "voz_vs_dialogo_db": 3.0,
+   "ganancia_web_db": 7.8,
+   "lufs_mezcla": -22.4
+  },
+  "es_extendida": {
+   "lufs_original": -27.8,
+   "lufs_dialogo": -33.8,
+   "voz_vs_dialogo_db": 3.0,
+   "ganancia_web_db": 7.8,
+   "lufs_mezcla": -22.4
+  }
+ },
+ "tiempo_de_maquina": {
+  "segundos": 1160.8,
+  "segundos_por_minuto_de_video": 256.4
+ },
+ "costo": {
+  "tarifa_supuesta_usd_hora": 35.0,
+  "usd_por_minuto_de_video_en_revision": null,
+  "precio_de_mercado_usd_minuto": "6,50–11,50 (Tape Territory, proveedor)",
+  "costo_de_ia_y_voces": "0: borradores redactados en la sesión de Claude Code; voces locales (Windows y Piper)"
+ }
+}

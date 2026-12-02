@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pp06-audiodescripcion-ia.vercel.app/sitemap.xml

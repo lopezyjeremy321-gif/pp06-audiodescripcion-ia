@@ -1,0 +1,1989 @@
+{
+ "proyecto": "Sintel (Blender Foundation, CC-BY 3.0) · fragmento 0:00–4:31",
+ "duracion": 271.625,
+ "dialogo": [
+  [
+   107.25,
+   109.22
+  ],
+  [
+   111.8,
+   115.8
+  ],
+  [
+   117.62,
+   124.8
+  ],
+  [
+   124.98,
+   126.3
+  ],
+  [
+   127.24,
+   133.8
+  ],
+  [
+   135.0,
+   137.5
+  ],
+  [
+   137.77,
+   142.2
+  ],
+  [
+   143.4,
+   145.0
+  ],
+  [
+   148.85,
+   151.75
+  ],
+  [
+   152.95,
+   155.87
+  ],
+  [
+   207.25,
+   213.5
+  ],
+  [
+   228.25,
+   232.25
+  ],
+  [
+   250.35,
+   253.85
+  ],
+  [
+   265.25,
+   268.25
+  ],
+  [
+   304.0,
+   307.5
+  ],
+  [
+   338.75,
+   342.0
+  ],
+  [
+   445.85,
+   447.5
+  ],
+  [
+   452.8,
+   456.5
+  ],
+  [
+   457.8,
+   460.5
+  ],
+  [
+   460.85,
+   464.0
+  ],
+  [
+   557.6,
+   559.5
+  ],
+  [
+   621.6,
+   624.0
+  ],
+  [
+   626.2,
+   629.8
+  ]
+ ],
+ "huecos": [
+  {
+   "n": 0,
+   "start": 0.0,
+   "end": 106.95,
+   "dur": 106.95,
+   "cortes": [
+    31.333,
+    42.417,
+    43.167,
+    44.0,
+    44.917,
+    44.958,
+    45.833,
+    47.333,
+    47.458,
+    48.708,
+    53.958,
+    54.958,
+    55.792,
+    57.083,
+    59.375,
+    60.625,
+    62.25,
+    64.667,
+    68.208,
+    69.292,
+    74.042,
+    81.458,
+    85.833,
+    88.542,
+    101.208
+   ],
+   "fotogramas": [
+    0.4,
+    31.73,
+    42.82,
+    43.57,
+    44.4,
+    45.32,
+    45.36,
+    46.23,
+    47.73,
+    47.86,
+    49.11,
+    53.48,
+    54.36,
+    55.36,
+    56.19,
+    57.48,
+    59.77,
+    61.02,
+    62.65,
+    65.07,
+    68.61,
+    69.69,
+    74.44,
+    81.86,
+    86.23,
+    88.94,
+    101.61
+   ]
+  },
+  {
+   "n": 1,
+   "start": 109.52,
+   "end": 111.5,
+   "dur": 1.98,
+   "cortes": [],
+   "fotogramas": [
+    109.92,
+    110.51
+   ]
+  },
+  {
+   "n": 2,
+   "start": 145.3,
+   "end": 148.55,
+   "dur": 3.25,
+   "cortes": [],
+   "fotogramas": [
+    145.7,
+    146.93
+   ]
+  },
+  {
+   "n": 3,
+   "start": 156.17,
+   "end": 206.95,
+   "dur": 50.78,
+   "cortes": [
+    162.083,
+    176.417,
+    177.542,
+    180.083,
+    182.0,
+    184.375,
+    186.708,
+    189.792,
+    191.875,
+    194.625,
+    196.417,
+    197.625,
+    203.125,
+    205.0
+   ],
+   "fotogramas": [
+    156.57,
+    162.48,
+    176.82,
+    177.94,
+    180.48,
+    181.56,
+    182.4,
+    184.78,
+    187.11,
+    190.19,
+    192.28,
+    195.03,
+    196.82,
+    198.03,
+    203.53,
+    205.4
+   ]
+  },
+  {
+   "n": 4,
+   "start": 213.8,
+   "end": 227.95,
+   "dur": 14.15,
+   "cortes": [
+    214.917,
+    219.458
+   ],
+   "fotogramas": [
+    214.2,
+    215.32,
+    219.86,
+    220.88
+   ]
+  },
+  {
+   "n": 5,
+   "start": 232.55,
+   "end": 250.05,
+   "dur": 17.5,
+   "cortes": [
+    248.167
+   ],
+   "fotogramas": [
+    232.95,
+    241.3,
+    248.57
+   ]
+  },
+  {
+   "n": 6,
+   "start": 254.15,
+   "end": 264.95,
+   "dur": 10.8,
+   "cortes": [
+    254.667,
+    255.792,
+    259.208,
+    263.25
+   ],
+   "fotogramas": [
+    254.55,
+    255.07,
+    256.19,
+    259.55,
+    259.61,
+    263.65
+   ]
+  },
+  {
+   "n": 7,
+   "start": 268.55,
+   "end": 271.625,
+   "dur": 3.075,
+   "cortes": [],
+   "fotogramas": [
+    268.95,
+    270.09
+   ]
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "kind": "desc",
+   "t": 3.2,
+   "en": "Text: The Blender Foundation presents.",
+   "es": "Texto: The Blender Foundation presenta.",
+   "proposed": {
+    "en": "Text: The Blender Foundation presents.",
+    "es": "Texto: The Blender Foundation presenta."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.312,
+    "es": 3.224
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "kind": "desc",
+   "t": 7.6,
+   "en": "Snowy peaks in the mist. Text: The Durian Open Movie project.",
+   "es": "Picos nevados en la niebla. Texto: The Durian Open Movie project.",
+   "proposed": {
+    "en": "Snowy peaks in the mist. Text: The Durian Open Movie project.",
+    "es": "Picos nevados en la niebla. Texto: The Durian Open Movie project."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 4.156,
+    "es": 5.118
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "kind": "desc",
+   "t": 13.0,
+   "en": "Text: a Blender Institute production.",
+   "es": "Texto: una producción del Blender Institute.",
+   "proposed": {
+    "en": "Text: a Blender Institute production.",
+    "es": "Texto: una producción del Blender Institute."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.222,
+    "es": 3.451
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "kind": "desc",
+   "t": 18.4,
+   "en": "Text: This film was supported by the Netherlands Film Fund.",
+   "es": "Texto: con el apoyo del Netherlands Film Fund.",
+   "proposed": {
+    "en": "Text: This film was supported by the Netherlands Film Fund.",
+    "es": "Texto: con el apoyo del Netherlands Film Fund."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 3.132,
+    "es": 2.995
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "kind": "desc",
+   "t": 25.0,
+   "en": "Far below, a tiny figure crosses the snow.",
+   "es": "Muy abajo, una figura diminuta cruza la nieve.",
+   "proposed": {
+    "en": "Far below, a tiny figure crosses the snow.",
+    "es": "Muy abajo, una figura diminuta cruza la nieve."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.438,
+    "es": 3.66
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "kind": "desc",
+   "t": 31.6,
+   "en": "A hooded traveler leans on a wooden staff.",
+   "es": "Una viajera encapuchada se apoya en un bastón.",
+   "proposed": {
+    "en": "A hooded traveler leans on a wooden staff.",
+    "es": "Una viajera encapuchada se apoya en un bastón."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.837,
+    "es": 2.76
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "kind": "desc",
+   "t": 36.0,
+   "en": "A young woman with red hair lowers her scarf and looks around.",
+   "es": "Una joven pelirroja se baja la bufanda y mira alrededor.",
+   "proposed": {
+    "en": "A young woman with red hair lowers her scarf and looks around.",
+    "es": "Una joven pelirroja se baja la bufanda y mira alrededor."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.707,
+    "es": 3.5
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "kind": "desc",
+   "t": 41.6,
+   "en": "A man leaps at her. She swings her staff.",
+   "es": "Un hombre la ataca. Ella blande el bastón.",
+   "proposed": {
+    "en": "She grips her staff as dark debris flies around her.",
+    "es": "Aferra el bastón mientras vuelan restos oscuros."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.887,
+    "es": 2.973
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:30",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "en": {
+      "from": "She grips her staff as dark debris flies around her.",
+      "to": "A man leaps at her. She swings her staff."
+     },
+     "es": {
+      "from": "Aferra el bastón mientras vuelan restos oscuros.",
+      "to": "Un hombre la ataca. Ella blande el bastón."
+     },
+     "comment": "41,8 s: un hombre salta hacia ella; no son «restos oscuros»."
+    },
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ],
+   "comment": "41,8 s: un hombre salta hacia ella; no son «restos oscuros»."
+  },
+  {
+   "i": 8,
+   "kind": "desc",
+   "t": 44.6,
+   "en": "His blade sweeps past her face.",
+   "es": "La hoja pasa junto a su cara.",
+   "proposed": {
+    "en": "A huge dark shape swoops over her.",
+    "es": "Una gran sombra oscura pasa sobre ella."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.638,
+    "es": 2.061
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:30",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "en": {
+      "from": "A huge dark shape swoops over her.",
+      "to": "His blade sweeps past her face."
+     },
+     "es": {
+      "from": "Una gran sombra oscura pasa sobre ella.",
+      "to": "La hoja pasa junto a su cara."
+     },
+     "comment": "44,8 s: es la hoja del atacante, no una «sombra»; además no cabía en español."
+    },
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ],
+   "comment": "44,8 s: es la hoja del atacante, no una «sombra»; además no cabía en español."
+  },
+  {
+   "i": 9,
+   "kind": "desc",
+   "t": 47.0,
+   "en": "She tumbles in the snow.",
+   "es": "Cae rodando en la nieve.",
+   "proposed": {
+    "en": "She tumbles in the snow.",
+    "es": "Cae rodando en la nieve."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.056,
+    "es": 1.417
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "kind": "desc",
+   "t": 51.0,
+   "en": "A bald man pins her to a rock, a knife at her throat.",
+   "es": "Un hombre calvo la acorrala con un cuchillo en el cuello.",
+   "proposed": {
+    "en": "A bald man pins her to a rock, a knife at her throat.",
+    "es": "Un hombre calvo la acorrala con un cuchillo en el cuello."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.73,
+    "es": 3.653
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "kind": "desc",
+   "t": 55.2,
+   "en": "She kicks free and leaps at him.",
+   "es": "Se suelta de una patada y salta sobre él.",
+   "proposed": {
+    "en": "She kicks free and leaps at him.",
+    "es": "Se suelta de una patada y salta sobre él."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.441,
+    "es": 3.046
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "kind": "desc",
+   "t": 58.8,
+   "en": "She lands hard. Her spear lies out of reach.",
+   "es": "Cae de golpe. Su lanza queda lejos.",
+   "proposed": {
+    "en": "She lands hard. Her spear lies out of reach.",
+    "es": "Cae de golpe. Su lanza queda lejos."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.949,
+    "es": 2.32
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "kind": "desc",
+   "t": 62.2,
+   "en": "She crawls toward the spear.",
+   "es": "Se arrastra hacia la lanza.",
+   "proposed": {
+    "en": "She crawls toward the spear.",
+    "es": "Se arrastra hacia la lanza."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.332,
+    "es": 1.08
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "kind": "desc",
+   "t": 65.4,
+   "en": "The man stands over her. She grabs the spear.",
+   "es": "El hombre se planta sobre ella. Ella agarra la lanza.",
+   "proposed": {
+    "en": "The man stands over her. She grabs the spear.",
+    "es": "El hombre se planta sobre ella. Ella agarra la lanza."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 3.053,
+    "es": 3.025
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "kind": "desc",
+   "t": 69.4,
+   "en": "They struggle over the spear.",
+   "es": "Forcejean por la lanza.",
+   "proposed": {
+    "en": "They struggle over the spear.",
+    "es": "Forcejean por la lanza."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.165,
+    "es": 1.45
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "kind": "desc",
+   "t": 74.0,
+   "en": "She lies still in the snow, eyes closed.",
+   "es": "Yace inmóvil en la nieve, con los ojos cerrados.",
+   "proposed": {
+    "en": "She lies still in the snow, eyes closed.",
+    "es": "Yace inmóvil en la nieve, con los ojos cerrados."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.252,
+    "es": 2.856
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "kind": "desc",
+   "t": 81.6,
+   "en": "In a wide snowy valley, light glows from a hut in the hillside.",
+   "es": "En un valle nevado brilla la luz de una cabaña en la ladera.",
+   "proposed": {
+    "en": "In a wide snowy valley, light glows from a hut in the hillside.",
+    "es": "En un valle nevado brilla la luz de una cabaña en la ladera."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 3.034,
+    "es": 3.499
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "kind": "desc",
+   "t": 86.0,
+   "en": "A hand grips her spear in the snow.",
+   "es": "Una mano agarra su lanza en la nieve.",
+   "proposed": {
+    "en": "Close on the carved metal end of her spear in the snow.",
+    "es": "Primer plano del extremo labrado de su lanza en la nieve."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.556,
+    "es": 2.031
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:30",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "en": {
+      "from": "Close on the carved metal end of her spear in the snow.",
+      "to": "A hand grips her spear in the snow."
+     },
+     "es": {
+      "from": "Primer plano del extremo labrado de su lanza en la nieve.",
+      "to": "Una mano agarra su lanza en la nieve."
+     },
+     "comment": "87 s: una mano agarra la lanza; más corto, ahora cabe."
+    },
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ],
+   "comment": "87 s: una mano agarra la lanza; más corto, ahora cabe."
+  },
+  {
+   "i": 19,
+   "kind": "desc",
+   "t": 88.8,
+   "en": "Below towering ice cliffs, she trudges on, dragging her spear.",
+   "es": "Bajo enormes riscos de hielo, avanza arrastrando la lanza.",
+   "proposed": {
+    "en": "Below towering ice cliffs, she trudges on, dragging her spear.",
+    "es": "Bajo enormes riscos de hielo, avanza arrastrando la lanza."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 3.756,
+    "es": 3.383
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "kind": "desc",
+   "t": 92.4,
+   "en": "Title: Sintel, beside a tree emblem.",
+   "es": "Título: Sintel, junto a un emblema de árbol.",
+   "proposed": {
+    "en": "Title: Sintel, beside a tree emblem.",
+    "es": "Título: Sintel, junto a un emblema de árbol."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.489,
+    "es": 3.431
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "kind": "desc",
+   "t": 98.8,
+   "en": "Far off, Sintel lies face down in the snow.",
+   "es": "A lo lejos, Sintel yace boca abajo en la nieve.",
+   "proposed": {
+    "en": "Sintel collapses face down in the snow.",
+    "es": "Sintel se desploma boca abajo en la nieve."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.487,
+    "es": 2.953
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:30",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "en": {
+      "from": "Sintel collapses face down in the snow.",
+      "to": "Far off, Sintel lies face down in the snow."
+     },
+     "es": {
+      "from": "Sintel se desploma boca abajo en la nieve.",
+      "to": "A lo lejos, Sintel yace boca abajo en la nieve."
+     },
+     "comment": "98,5 s: ya está caída cuando empieza la descripción."
+    },
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ],
+   "comment": "98,5 s: ya está caída cuando empieza la descripción."
+  },
+  {
+   "i": 22,
+   "kind": "desc",
+   "t": 104.0,
+   "en": "Inside a dark hut, a fire burns in a round hearth.",
+   "es": "En una cabaña oscura arde un fuego en un hogar redondo.",
+   "proposed": {
+    "en": "Inside a dark hut, a fire burns in a round hearth.",
+    "es": "En una cabaña oscura arde un fuego en un hogar redondo."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.758,
+    "es": 3.26
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "kind": "desc",
+   "t": 109.6,
+   "en": "An old man examines her spear.",
+   "es": "Un anciano examina su lanza.",
+   "proposed": {
+    "en": "An old man examines her spear.",
+    "es": "Un anciano examina su lanza."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.553,
+    "es": 1.858
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "kind": "desc",
+   "t": 145.4,
+   "en": "Her eyes, lit by the fire.",
+   "es": "Sus ojos, a la luz del fuego.",
+   "proposed": {
+    "en": "Her eyes, lit by the fire.",
+    "es": "Sus ojos, a la luz del fuego."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.595,
+    "es": 2.16
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "kind": "desc",
+   "t": 156.4,
+   "en": "A sunlit alley in a wooden town. A younger Sintel, in a sleeveless top, runs between crates.",
+   "es": "Un callejón soleado en un pueblo de madera. Una Sintel más joven, sin mangas, corre entre cajas.",
+   "proposed": {
+    "en": "A sunlit alley in a wooden town. A younger Sintel, in a sleeveless top, runs between crates.",
+    "es": "Un callejón soleado en un pueblo de madera. Una Sintel más joven, sin mangas, corre entre cajas."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 5.782,
+    "es": 6.143
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "kind": "desc",
+   "t": 162.6,
+   "en": "She lifts a cloth hanging over a market stall.",
+   "es": "Levanta una lona que cuelga sobre un puesto.",
+   "proposed": {
+    "en": "She lifts a cloth hanging over a market stall.",
+    "es": "Levanta una lona que cuelga sobre un puesto."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.126,
+    "es": 2.792
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "kind": "desc",
+   "t": 169.0,
+   "en": "She picks up an apple, then a spiky fruit.",
+   "es": "Toma una manzana y luego una fruta con espinas.",
+   "proposed": {
+    "en": "She picks up an apple, then a spiky fruit.",
+    "es": "Toma una manzana y luego una fruta con espinas."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.27,
+    "es": 3.244
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "kind": "desc",
+   "t": 175.8,
+   "en": "She looks up.",
+   "es": "Alza la vista.",
+   "proposed": {
+    "en": "She looks up, startled.",
+    "es": "Levanta la vista, sobresaltada."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 0.684,
+    "es": 0.932
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:30",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "en": {
+      "from": "She looks up, startled.",
+      "to": "She looks up."
+     },
+     "es": {
+      "from": "Levanta la vista, sobresaltada.",
+      "to": "Alza la vista."
+     },
+     "comment": "«Sobresaltada» interpreta una emoción (guía de estilo) y no cabía."
+    },
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ],
+   "comment": "«Sobresaltada» interpreta una emoción (guía de estilo) y no cabía."
+  },
+  {
+   "i": 29,
+   "kind": "desc",
+   "t": 177.8,
+   "en": "She dashes down the alley and climbs a ladder to a roof.",
+   "es": "Corre por el callejón y trepa a un tejado.",
+   "proposed": {
+    "en": "She dashes down the alley and climbs a ladder to a roof.",
+    "es": "Corre por el callejón y trepa a un tejado."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.457,
+    "es": 2.412
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "kind": "desc",
+   "t": 182.2,
+   "en": "On the tiles lies a baby dragon, its wing bleeding.",
+   "es": "En las tejas hay un dragón bebé con un ala herida.",
+   "proposed": {
+    "en": "On the tiles lies a baby dragon, its wing bleeding.",
+    "es": "En las tejas hay un dragón bebé con un ala herida."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.631,
+    "es": 2.907
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "kind": "desc",
+   "t": 186.6,
+   "en": "The dragon bares its teeth.",
+   "es": "El dragón enseña los dientes.",
+   "proposed": {
+    "en": "The dragon bares its teeth.",
+    "es": "El dragón enseña los dientes."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.194,
+    "es": 1.692
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "kind": "desc",
+   "t": 191.4,
+   "en": "Sintel kneels and slowly reaches out a hand.",
+   "es": "Sintel se arrodilla y extiende la mano despacio.",
+   "proposed": {
+    "en": "Sintel kneels and slowly reaches out a hand.",
+    "es": "Sintel se arrodilla y extiende la mano despacio."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.002,
+    "es": 2.85
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "kind": "desc",
+   "t": 197.4,
+   "en": "She inches her fingers closer.",
+   "es": "Acerca los dedos poco a poco.",
+   "proposed": {
+    "en": "She inches her fingers closer.",
+    "es": "Acerca los dedos poco a poco."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.468,
+    "es": 1.783
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "kind": "desc",
+   "t": 202.4,
+   "en": "Sintel smiles softly.",
+   "es": "Sintel sonríe levemente.",
+   "proposed": {
+    "en": "Sintel smiles softly.",
+    "es": "Sintel sonríe levemente."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.279,
+    "es": 1.61
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "kind": "desc",
+   "t": 204.9,
+   "en": "The dragon opens its beak wide.",
+   "es": "El dragón abre el pico.",
+   "proposed": {
+    "en": "Indoors, the dragon opens its beak wide.",
+    "es": "Bajo techo, el dragón abre el pico."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.401,
+    "es": 1.677
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:30",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "en": {
+      "from": "Indoors, the dragon opens its beak wide.",
+      "to": "The dragon opens its beak wide."
+     },
+     "es": {
+      "from": "Bajo techo, el dragón abre el pico.",
+      "to": "El dragón abre el pico."
+     },
+     "comment": "«Bajo techo» no se ve con claridad en ese plano; más corto."
+    },
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ],
+   "comment": "«Bajo techo» no se ve con claridad en ese plano; más corto."
+  },
+  {
+   "i": 36,
+   "kind": "desc",
+   "t": 213.9,
+   "en": "She cradles the dragon against her chest.",
+   "es": "Acuna al dragón contra su pecho.",
+   "proposed": {
+    "en": "She cradles the dragon against her chest.",
+    "es": "Acuna al dragón contra su pecho."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.883,
+    "es": 2.336
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "kind": "desc",
+   "t": 216.4,
+   "en": "She strokes its chin. It half closes its eyes.",
+   "es": "Le acaricia la barbilla y él entorna los ojos.",
+   "proposed": {
+    "en": "She strokes its chin. It half closes its eyes.",
+    "es": "Le acaricia la barbilla y él entorna los ojos."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 3.013,
+    "es": 2.488
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "kind": "desc",
+   "t": 219.6,
+   "en": "She sets a stone bowl down beside a bed.",
+   "es": "Deja un cuenco de piedra junto a una cama.",
+   "proposed": {
+    "en": "She sets a stone bowl down beside a bed.",
+    "es": "Deja un cuenco de piedra junto a una cama."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.963,
+    "es": 2.723
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "kind": "desc",
+   "t": 222.6,
+   "en": "She pats the blanket.",
+   "es": "Da palmaditas en la manta.",
+   "proposed": {
+    "en": "She pats the blanket.",
+    "es": "Da palmaditas en la manta."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.046,
+    "es": 2.001
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "kind": "desc",
+   "t": 225.0,
+   "en": "The dragon curls up on the floor.",
+   "es": "El dragón se acurruca en el suelo.",
+   "proposed": {
+    "en": "From above: Sintel lies in bed; the dragon curls up on the floor.",
+    "es": "Desde arriba: Sintel acostada; el dragón, acurrucado en el suelo."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.509,
+    "es": 2.211
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:30",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "en": {
+      "from": "From above: Sintel lies in bed; the dragon curls up on the floor.",
+      "to": "The dragon curls up on the floor."
+     },
+     "es": {
+      "from": "Desde arriba: Sintel acostada; el dragón, acurrucado en el suelo.",
+      "to": "El dragón se acurruca en el suelo."
+     },
+     "comment": "No se distingue a Sintel en la cama en ese plano oscuro; no cabía."
+    },
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ],
+   "comment": "No se distingue a Sintel en la cama en ese plano oscuro; no cabía."
+  },
+  {
+   "i": 41,
+   "kind": "desc",
+   "t": 232.8,
+   "en": "Sintel sleeps. The dragon climbs onto the bed.",
+   "es": "Sintel duerme. El dragón trepa a la cama.",
+   "proposed": {
+    "en": "Sintel sleeps. The dragon climbs onto the bed.",
+    "es": "Sintel duerme. El dragón trepa a la cama."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 3.039,
+    "es": 2.676
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "kind": "desc",
+   "t": 240.0,
+   "en": "It curls up in her arms.",
+   "es": "Se acurruca entre sus brazos.",
+   "proposed": {
+    "en": "It curls up in her arms.",
+    "es": "Se acurruca entre sus brazos."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.275,
+    "es": 1.843
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "kind": "desc",
+   "t": 243.8,
+   "en": "Warm light falls on the two of them, curled together.",
+   "es": "Una luz cálida cae sobre los dos, acurrucados.",
+   "proposed": {
+    "en": "Warm light falls on the two of them, curled together.",
+    "es": "Una luz cálida cae sobre los dos, acurrucados."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.626,
+    "es": 3.505
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "kind": "desc",
+   "t": 247.8,
+   "en": "In the street, a chicken flaps away.",
+   "es": "Una gallina corre por la calle.",
+   "proposed": {
+    "en": "In the street, a chicken flaps away.",
+    "es": "En la calle, una gallina sale aleteando."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.973,
+    "es": 1.821
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:30",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "es": {
+      "from": "En la calle, una gallina sale aleteando.",
+      "to": "Una gallina corre por la calle."
+     },
+     "comment": "Acortada para que quepa."
+    },
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ],
+   "comment": "Acortada para que quepa."
+  },
+  {
+   "i": 45,
+   "kind": "desc",
+   "t": 254.4,
+   "en": "Sintel races past a cart. The chicken flutters onto a beam.",
+   "es": "Sintel corre. La gallina sube a una viga.",
+   "proposed": {
+    "en": "Sintel races past a cart. The chicken flutters onto a beam.",
+    "es": "Sintel pasa corriendo junto a una carreta. La gallina sube a una viga."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 3.605,
+    "es": 2.923
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:30",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "es": {
+      "from": "Sintel pasa corriendo junto a una carreta. La gallina sube a una viga.",
+      "to": "Sintel corre. La gallina sube a una viga."
+     },
+     "comment": "Acortada para que quepa."
+    },
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ],
+   "comment": "Acortada para que quepa."
+  },
+  {
+   "i": 46,
+   "kind": "desc",
+   "t": 258.4,
+   "en": "She darts between villagers.",
+   "es": "Esquiva a los vecinos.",
+   "proposed": {
+    "en": "She darts between villagers.",
+    "es": "Esquiva a los vecinos."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 1.409,
+    "es": 1.276
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "kind": "desc",
+   "t": 260.2,
+   "en": "In a busy market, apples roll across the ground. Sintel stops and looks around.",
+   "es": "En un mercado lleno, ruedan manzanas por el suelo. Sintel se detiene y mira alrededor.",
+   "proposed": {
+    "en": "In a busy market, apples roll across the ground. Sintel stops and looks around.",
+    "es": "En un mercado lleno, ruedan manzanas por el suelo. Sintel se detiene y mira alrededor."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 4.966,
+    "es": 4.855
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "kind": "desc",
+   "t": 268.6,
+   "en": "Sintel frowns, searching the crowd.",
+   "es": "Sintel frunce el ceño y busca entre la gente.",
+   "proposed": {
+    "en": "Sintel frowns, searching the crowd.",
+    "es": "Sintel frunce el ceño y busca entre la gente."
+   },
+   "fuente": "Claude (borrador redactado en la sesión de Claude Code mirando los fotogramas de revision/fotogramas y revision/extra*; sin API ni costo por minuto)",
+   "dur": {
+    "en": 2.095,
+    "es": 2.561
+   },
+   "approved": true,
+   "solo_extendida": false,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "kind": "sub",
+   "start": 107.25,
+   "end": 109.58,
+   "en": "This blade has a dark past.",
+   "es_oficial": "Esta hoja tiene un pasado oscuro.",
+   "es": "Esta hoja tiene un pasado oscuro.",
+   "proposed": {
+    "es": "Esta hoja tiene un pasado oscuro."
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "kind": "sub",
+   "start": 111.8,
+   "end": 115.8,
+   "en": "It has shed much innocent blood.",
+   "es_oficial": "Ha derramado mucha sangre inocente.",
+   "es": "Ha derramado mucha sangre inocente.",
+   "proposed": {
+    "es": "Ha derramado mucha sangre inocente."
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "kind": "sub",
+   "start": 118.0,
+   "end": 121.45,
+   "en": "You're a fool for traveling alone,\nso completely unprepared.",
+   "es_oficial": "Eres una tonta por viajar sola,\nsin ninguna preparación.",
+   "es": "Eres una tonta por viajar sola,\nsin ninguna preparación.",
+   "proposed": {
+    "es": "Eres una tonta por viajar sola,\nsin ninguna preparación."
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "kind": "sub",
+   "start": 121.75,
+   "end": 124.8,
+   "en": "You're lucky your blood's still flowing.",
+   "es_oficial": "Tienes suerte de que aún\ncorra sangre por tus venas.",
+   "es": "Tienes suerte de que aún\ncorra sangre por tus venas.",
+   "proposed": {
+    "es": "Tienes suerte de que aún\ncorra sangre por tus venas."
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "kind": "sub",
+   "start": 125.25,
+   "end": 126.3,
+   "en": "Thank you.",
+   "es_oficial": "Gracias.",
+   "es": "Gracias.",
+   "proposed": {
+    "es": "Gracias."
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "kind": "sub",
+   "start": 127.5,
+   "end": 129.0,
+   "en": "So...",
+   "es_oficial": "Entonces...",
+   "es": "Entonces...",
+   "proposed": {
+    "es": "Entonces..."
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "kind": "sub",
+   "start": 129.4,
+   "end": 133.8,
+   "en": "What brings you to\nthe land of the gatekeepers?",
+   "es_oficial": "Qué te trae a la tierra\nde los guardianes?",
+   "es": "¿Qué te trae a la tierra\nde los guardianes?",
+   "proposed": {
+    "es": "¿Qué te trae a la tierra\nde los guardianes?"
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "kind": "sub",
+   "start": 135.0,
+   "end": 137.5,
+   "en": "I'm searching for someone.",
+   "es_oficial": "Estoy buscando a alguien.",
+   "es": "Estoy buscando a alguien.",
+   "proposed": {
+    "es": "Estoy buscando a alguien."
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "kind": "sub",
+   "start": 138.0,
+   "end": 142.2,
+   "en": "Someone very dear?\nA kindred spirit?",
+   "es_oficial": "Alguien muy querido?\nUn alma gemela?",
+   "es": "¿Alguien muy querido?\n¿Un alma gemela?",
+   "proposed": {
+    "es": "¿Alguien muy querido?\n¿Un alma gemela?"
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "kind": "sub",
+   "start": 143.4,
+   "end": 145.0,
+   "en": "A dragon.",
+   "es_oficial": "Un dragón.",
+   "es": "Un dragón.",
+   "proposed": {
+    "es": "Un dragón."
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "kind": "sub",
+   "start": 148.85,
+   "end": 151.75,
+   "en": "A dangerous quest for a lone hunter.",
+   "es_oficial": "Una aventura peligrosa\npara una cazadora solitaria.",
+   "es": "Una aventura peligrosa\npara una cazadora solitaria.",
+   "proposed": {
+    "es": "Una aventura peligrosa\npara una cazadora solitaria."
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "kind": "sub",
+   "start": 152.95,
+   "end": 155.87,
+   "en": "I've been alone for\nas long as I can remember.",
+   "es_oficial": "He estado sola desde\nque tengo memoria.",
+   "es": "He estado sola desde\nque tengo memoria.",
+   "proposed": {
+    "es": "He estado sola desde\nque tengo memoria."
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "kind": "sub",
+   "start": 207.25,
+   "end": 210.5,
+   "en": "We're almost done. Shhh...",
+   "es_oficial": "Ya casi terminamos. Shhh...",
+   "es": "Ya casi terminamos. Shhh...",
+   "proposed": {
+    "es": "Ya casi terminamos. Shhh..."
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "kind": "sub",
+   "start": 210.75,
+   "end": 213.5,
+   "en": "Hey, sit still.",
+   "es_oficial": "Hey, quédate quieto.",
+   "es": "Oye, quédate quieto.",
+   "proposed": {
+    "es": "Oye, quédate quieto."
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "kind": "sub",
+   "start": 228.25,
+   "end": 232.25,
+   "en": "Good night, Scales.",
+   "es_oficial": "Buenas noches, Scales.",
+   "es": "Buenas noches, Scales.",
+   "proposed": {
+    "es": "Buenas noches, Scales."
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "kind": "sub",
+   "start": 250.35,
+   "end": 253.85,
+   "en": "Get him, Scales! Come on!",
+   "es_oficial": "Atrápalo, Scales! Vamos!",
+   "es": "¡Atrápalo, Scales! ¡Vamos!",
+   "proposed": {
+    "es": "¡Atrápalo, Scales! ¡Vamos!"
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "kind": "sub",
+   "start": 265.25,
+   "end": 268.25,
+   "en": "Scales?",
+   "es_oficial": "Scales?",
+   "es": "¿Scales?",
+   "proposed": {
+    "es": "¿Scales?"
+   },
+   "fuente": "subtítulo oficial de Blender; signos ¿ ¡ añadidos por la máquina",
+   "approved": true,
+   "log": [
+    {
+     "at": "2026-12-02T09:57:35",
+     "by": "Claude (delegado por Jeremy en el chat, 2026-12-02)",
+     "approved": true
+    }
+   ]
+  }
+ ],
+ "tiempo_revision": {},
+ "segundos_voz_borradores": 40.5
+}

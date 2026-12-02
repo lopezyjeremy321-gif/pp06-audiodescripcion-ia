@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.venv/
+.vercel/
+site/.vercel/
+.env
+.env*
+.pytest_cache/
+# modelos de voz y reconocimiento (se descargan aparte)
+modelos/
+# original de Blender (681 MB) y fragmento de trabajo: se regeneran con scripts/preparar_fuente.py
+descarga/
+fuente/*.mov
+# material de trabajo pesado: fotogramas, voces, video del editor y versiones de entrega
+revision/fotogramas/
+revision/hojas/
+revision/extra*/
+revision/voces/
+revision/prueba/
+revision/clip_editor.mp4
+revision/*.tmp
+salida/
+# videos de clientes: nunca en git (NDA)
+clientes/
+verificacion/*.log

@@ -1,0 +1,39 @@
+{
+ "axe": {
+  "/ light": [],
+  "/es/ light": [],
+  "/ dark": [],
+  "/es/ dark": []
+ },
+ "teclado": {
+  "llega_con_tab": true,
+  "version_inicial": "ad_en",
+  "segundo_tras_cambio_es": 60,
+  "segundo_en_extendida_en": 60.34,
+  "estado_anunciado": "Now playing: Extended · English (pauses).",
+  "conserva_el_momento": true
+ },
+ "lectura_de_descripciones": {
+  "texto_leido": "Muy abajo, una figura diminuta cruza la nieve.",
+  "pistas": [
+   [
+    "captions",
+    "en",
+    "disabled"
+   ],
+   [
+    "captions",
+    "es",
+    "showing"
+   ],
+   [
+    "descriptions",
+    "es",
+    "hidden"
+   ]
+  ]
+ },
+ "movil_sin_scroll_horizontal /": true,
+ "movil_sin_scroll_horizontal /es/": true,
+ "axe_total": 0
+}

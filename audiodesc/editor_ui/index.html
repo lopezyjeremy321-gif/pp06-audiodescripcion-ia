@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de audiodescripción</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#lista">Saltar a las descripciones</a>
+<header class="top">
+  <div>
+    <p class="kicker">Revisión humana · nada se publica sin tu aprobación</p>
+    <h1 id="titulo">Editor de audiodescripción</h1>
+  </div>
+  <p id="estado" class="estado" role="status" aria-live="polite"></p>
+</header>
+<main>
+  <section class="visor" aria-label="Video y línea de tiempo">
+    <video id="video" src="video.mp4" controls preload="metadata"></video>
+    <div class="linea" id="linea" aria-hidden="true"><div class="cursor" id="cursor"></div></div>
+    <p class="leyenda"><span class="ley dialogo"></span> diálogo <span class="ley hueco"></span> hueco libre <span class="ley ok"></span> cabe <span class="ley mal"></span> no cabe <span class="ley ext"></span> solo extendida</p>
+  </section>
+  <section class="panel" aria-labelledby="h-lista">
+    <div class="panel-cab">
+      <h2 id="h-lista">Descripciones y subtítulos</h2>
+      <label class="filtro"><input type="checkbox" id="solo-pend"> Mostrar solo pendientes</label>
+    </div>
+    <p class="ayuda">Usa «Ir al momento» para ver la escena, corrige el texto en inglés y en español y guarda: la voz se vuelve a generar y se mide. Si no cabe en el hueco, acórtala, cambia el inicio o márcala como «solo extendida» (el video se pausará para ella). Cambiar algo aprobado lo deja pendiente otra vez.</p>
+    <ol id="lista" class="lista"></ol>
+  </section>
+</main>
+<template id="tpl-desc">
+  <li class="item">
+    <div class="cab">
+      <span class="num"></span>
+      <button type="button" class="ir">Ir al momento</button>
+      <button type="button" class="oir" data-lang="en">Oír voz EN</button>
+      <button type="button" class="oir" data-lang="es">Oír voz ES</button>
+      <span class="sello"></span>
+    </div>
+    <label class="lbl">Inicio (segundos)<input class="t" type="number" step="0.1" min="0" inputmode="decimal"></label>
+    <label class="lbl" lang="en">Descripción en inglés<textarea class="en" rows="2" lang="en"></textarea></label>
+    <p class="medida m-en"></p>
+    <label class="lbl">Descripción en español<textarea class="es" rows="2"></textarea></label>
+    <p class="medida m-es"></p>
+    <label class="check"><input type="checkbox" class="ext"> Solo extendida (no cabe; el video se pausa para leerla)</label>
+    <label class="lbl">Comentario<input class="com" type="text" maxlength="500"></label>
+    <details class="orig"><summary>Borrador original</summary><p class="prop"></p></details>
+    <div class="acc">
+      <button type="button" class="guardar">Guardar y medir</button>
+      <button type="button" class="aprobar">Aprobar</button>
+    </div>
+    <p class="err" role="alert"></p>
+    <details class="bit"><summary>Bitácora</summary><ul></ul></details>
+  </li>
+</template>
+<template id="tpl-sub">
+  <li class="item sub">
+    <div class="cab">
+      <span class="num"></span>
+      <button type="button" class="ir">Ir al momento</button>
+      <span class="sello"></span>
+    </div>
+    <p class="en-sub" lang="en"></p>
+    <p class="oficial"></p>
+    <label class="lbl">Subtítulo en español<textarea class="es" rows="2"></textarea></label>
+    <label class="lbl">Comentario<input class="com" type="text" maxlength="500"></label>
+    <div class="acc">
+      <button type="button" class="guardar">Guardar</button>
+      <button type="button" class="aprobar">Aprobar</button>
+    </div>
+    <p class="err" role="alert"></p>
+    <details class="bit"><summary>Bitácora</summary><ul></ul></details>
+  </li>
+</template>
+<audio id="voz"></audio>
+<script src="app.js"></script>
+</body>
+</html>
