@@ -157,12 +157,14 @@ def stats(lang: str, res: dict) -> list[tuple[str, str]]:
     en = lang == "en"
     return [
         (f"{rv['aprobadas']} / {rv['total']}", "descriptions and captions approved by a person" if en else "descripciones y subtítulos aprobados por una persona"),
-        (f"{max(v['segundos_encima_del_dialogo'] for k, v in so.items() if k.endswith('estandar'))} s",
+        (f"{max(v['segundos_encima_del_dialogo'] for k, v in so.items() if k.endswith('estandar')):g} s",
          "of description over dialogue, standard mode, EN and ES (automatic test)" if en else "de descripción encima del diálogo, modo estándar, EN y ES (prueba automática)"),
         (f"{sw['frases_oidas_por_asr']} / {sw['frases_subtituladas']}",
          "dialogue lines speech recognition heard on its own; the captions file covers the rest" if en else "frases que el reconocimiento de voz oyó por sí solo; el archivo de subtítulos cubre el resto"),
-        (num(mrev, lang) if mrev is not None else ("pending" if en else "pendiente"),
-         "minutes of human review per minute of video" if en else "minutos de revisión humana por minuto de video"),
+        (num(mrev, lang) if mrev is not None else "—",
+         ("minutes of human review per minute of video" if en else "minutos de revisión humana por minuto de video") if mrev is not None else
+         ("minutes of human review per minute of video: not measured yet, this demo's review was delegated" if en
+          else "minutos de revisión humana por minuto de video: aún sin medir, la revisión de esta demo fue delegada")),
         (f"{num(seg_maq, lang)} s", "of machine time per minute of video (gaps, voices, mixing)" if en else "de tiempo de máquina por minuto de video (huecos, voces, mezcla)"),
         (f"{ext['pausas']} · +{num(ext['segundos_extra'], lang)} s",
          "pauses and added seconds in the extended Spanish version" if en else "pausas y segundos añadidos en la versión extendida en español"),
