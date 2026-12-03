@@ -9,8 +9,14 @@ import json
 import re
 from pathlib import Path
 
-ORG = {"@type": "ProfessionalService", "name": "Jeiperd Solutions", "url": "https://jeiperd-servicios.vercel.app/", "founder": {"@type": "Person", "name": "Jeremy López"}}
+ORG = {"@type": "ProfessionalService", "name": "Jeiperd Solutions", "url": "https://jeiperd-servicios.vercel.app/", "founder": {"@type": "Person", "name": "Jeremy López"},
+       "email": "jeremy@jeiperdservices.com", "areaServed": ["US", "ES", "DO"], "availableLanguage": ["en", "es"],
+       "sameAs": ["https://jeiperdsolutions.com/", "https://www.upwork.com/freelancers/~01bc45488b89bdf9de",
+                  "https://contra.com/jeremy_lopez_fjmg9qks", "https://github.com/lopezyjeremy321-gif"]}
+AUTOR = {"@type": "Person", "name": "Jeremy López", "url": "https://jeiperd-servicios.vercel.app/"}
+BOTS_IA = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Bingbot", "Googlebot"]
 MARCA = "seo-jsonld"
+HOY = __import__("datetime").date.today().isoformat()
 GOOGLE_VERIF = "google894f9d2bb0749bda.html"
 INDEXNOW_KEY = "82a7a7e989141bcb33c8e323d47e9f6c"  # gitleaks:allow (clave pública de IndexNow: se sirve en el sitio a propósito)
 ANALYTICS = "/_vercel/insights/script.js"
@@ -119,6 +125,15 @@ def completar(proyecto: Path) -> int:
     # verificación de Google Search Console (archivo de la cuenta de Jeremy; no lo borres o se pierde la verificación)
     (site / GOOGLE_VERIF).write_text(f"google-site-verification: {GOOGLE_VERIF}", encoding="utf-8")
     _pagina_404(site)
+    rb = site / "robots.txt"
+    if rb.exists():
+        t = rb.read_text(encoding="utf-8")
+        faltan = [b for b in BOTS_IA if not re.search(r"^User-agent:\s*" + re.escape(b) + r"\s*$", t, re.M | re.I)]
+        if faltan and not re.search(r"^Disallow:\s*/\s*$", t, re.M):
+            extra = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in faltan)
+            m = re.search(r"^Sitemap:.*$", t, re.M)
+            t = (t[:m.start()].rstrip() + "\n\n" + extra + t[m.start():]) if m else (t.rstrip() + "\n\n" + extra)
+            rb.write_text(t, encoding="utf-8")
     ruta_priv = _privacidad(proyecto, site) or ("/privacidad/" if (site / "privacidad" / "index.html").exists()
                                                and "noindex, follow" in (site / "privacidad" / "index.html").read_text(encoding="utf-8")[:600] else None)
     seo_dir = proyecto / "seo"
@@ -210,7 +225,8 @@ def completar(proyecto: Path) -> int:
         if 'type="application/ld+json"' not in doc:
             grafo = [ORG | {"@id": ORG["url"] + "#org"},
                      {"@type": "BlogPosting" if es_articulo else "WebPage", "@id": (url or "") + "#pagina", "url": url, "name": titulo,
-                      "description": desc, "inLanguage": lang, "publisher": {"@id": ORG["url"] + "#org"}}]
+                      "description": desc, "inLanguage": lang, "publisher": {"@id": ORG["url"] + "#org"},
+                      "author": AUTOR, "dateModified": HOY}]
             if links and not es_articulo:
                 grafo.append({"@type": "Service", "name": titulo.split("·")[0].split("|")[0].strip(), "description": desc,
                               "provider": {"@id": ORG["url"] + "#org"}, "url": url,
