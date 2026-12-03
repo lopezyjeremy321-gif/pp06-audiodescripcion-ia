@@ -1,0 +1,10 @@
+{
+  "/": {
+    "title": "Audio description in English and Spanish, WCAG 1.2.5",
+    "description": "White-label AI-assisted audio description for accessibility and captioning vendors: approved by a person, extended versions, WebVTT. US$6.50–10 per minute."
+  },
+  "/es/": {
+    "title": "Audiodescripción en inglés y español, WCAG 1.2.5",
+    "description": "Audiodescripción asistida por IA en marca blanca para proveedores de accesibilidad y subtítulos: aprobada por una persona, versión extendida y WebVTT."
+  }
+}
