@@ -230,7 +230,7 @@ def page(lang: str, res: dict, review: dict, salida: dict) -> str:
                        for v, lab in (("off", t["subs_off"]), ("en", "English"), ("es", "Español")))
     st = "".join(f'<div class="stat"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in stats(lang, res))
     notes, limits = notas(lang, res)
-    leg = "".join(f'<li><i style="background:var({c})"></i>{E(x)}</li>' for c, x in zip(("--tl-dialogo", "--tl-desc", "--tl-ext"), t["tl_leg"]))
+    leg = "".join(f'<li><i class="sw-{c[5:]}"></i>{E(x)}</li>' for c, x in zip(("--tl-dialogo", "--tl-desc", "--tl-ext"), t["tl_leg"]))  # clases: la CSP bloquea style=
     ld = {"@context": "https://schema.org", "@type": "Service", "name": t["title"], "description": t["desc"], "areaServed": "US",
           "availableLanguage": ["en", "es"], "provider": {"@type": "Person", "name": "Jeremy López", "email": MAIL}, "url": URL + t["path"]}
     vid = {"@context": "https://schema.org", "@type": "VideoObject", "name": "Sintel (excerpt) with audio description",
