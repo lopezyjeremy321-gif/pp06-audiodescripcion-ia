@@ -11,6 +11,7 @@ from pathlib import Path
 
 ORG = {"@type": "ProfessionalService", "name": "Jeiperd Solutions", "url": "https://jeiperd-servicios.vercel.app/", "founder": {"@type": "Person", "name": "Jeremy López"}}
 MARCA = "seo-jsonld"
+GOOGLE_VERIF = "google2cf860c57e9ffff8.html"
 
 
 def _meta(doc, clave):
@@ -46,6 +47,8 @@ def completar(proyecto: Path) -> int:
     proyecto = Path(proyecto)
     site = proyecto / "site"
     host = _host(site)
+    # verificación de Google Search Console (archivo de la cuenta de Jeremy; no lo borres o se pierde la verificación)
+    (site / GOOGLE_VERIF).write_text(f"google-site-verification: {GOOGLE_VERIF}", encoding="utf-8")
     seo_dir = proyecto / "seo"
     if (seo_dir / "og.png").exists() and not (site / "og.png").exists():
         import shutil
