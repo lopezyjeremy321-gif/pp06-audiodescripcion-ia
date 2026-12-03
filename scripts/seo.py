@@ -14,6 +14,7 @@ MARCA = "seo-jsonld"
 GOOGLE_VERIF = "google894f9d2bb0749bda.html"
 INDEXNOW_KEY = "82a7a7e989141bcb33c8e323d47e9f6c"  # gitleaks:allow (clave pública de IndexNow: se sirve en el sitio a propósito)
 ANALYTICS = "/_vercel/insights/script.js"
+WHATSAPP = "https://wa.me/18094058523"  # WhatsApp RD de Jeremy (público en jeiperdsolutions.com); OK de Jeremy el 2026-12-03
 
 
 def _meta(doc, clave):
@@ -173,6 +174,8 @@ def completar(proyecto: Path) -> int:
                       else f'<p class="seo-red"><a href="{ORG["url"]}">More services from Jeiperd Solutions</a></p>')
             i = doc.rfind("</footer>")
             doc = doc[:i] + enlace + doc[i:]
+        if 'class="seo-red"' in doc and WHATSAPP not in doc:
+            doc = re.sub(r'(<p class="seo-red">.*?)(</p>)', lambda m: m.group(1) + f' · <a href="{WHATSAPP}" rel="noopener">WhatsApp</a>' + m.group(2), doc, count=1, flags=re.S)
         if ruta_priv and 'class="seo-red"' in doc and f'href="{ruta_priv}"' not in doc:
             es_p = (re.search(r'<html[^>]*\slang="([^"]+)"', doc, re.I) or [None, "en"])[1].startswith("es")
             doc = re.sub(r'(<p class="seo-red">.*?)(</p>)', lambda m: m.group(1) + f' · <a href="{ruta_priv}">{"Privacidad" if es_p else "Privacy"}</a>' + m.group(2), doc, count=1, flags=re.S)
