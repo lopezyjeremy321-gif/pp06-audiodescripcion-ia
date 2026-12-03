@@ -45,12 +45,81 @@ def _poner_meta(doc, clave, valor):
     return pat2.sub(lambda m: m.group(1) + v + m.group(2), doc, count=1)
 
 
+def _pagina_404(site: Path):
+    """404 propia y bilingüe (Vercel la sirve sola) si el sitio no trae una. Usa las hojas de estilo de la portada."""
+    if (site / "404.html").exists() or not (site / "index.html").exists():
+        return
+    idx = (site / "index.html").read_text(encoding="utf-8")
+    hojas = "".join(re.findall(r'<link rel="stylesheet"[^>]*>', idx))
+    fuentes = "".join(re.findall(r'<link rel="preload"[^>]*as="font"[^>]*>', idx))
+    icono = (re.search(r'<link rel="icon"[^>]*>', idx) or [""])[0] if re.search(r'<link rel="icon"[^>]*>', idx) else ""
+    tema = "".join(t for t in re.findall(r'<script src="[^"]*theme[^"]*"[^>]*></script>', idx))
+    es_home = "/es/" if (site / "es" / "index.html").exists() else "/"
+    (site / "404.html").write_text(f"""<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada · Page not found</title><meta name="robots" content="noindex">
+{icono}{fuentes}{hojas}{tema}</head>
+<body><main id="main" class="wrap">
+<h1>Página no encontrada</h1>
+<p>La dirección que buscas no existe o cambió. <a href="{es_home}">Ir al inicio</a> · <a href="{ORG['url']}es/todos-los-servicios/">Ver todos los servicios de Jeiperd Solutions</a></p>
+<h2 lang="en">Page not found</h2>
+<p lang="en">This address does not exist or has moved. <a href="/">Go to the home page</a> · <a href="{ORG['url']}all-services/">See all Jeiperd Solutions services</a></p>
+</main></body></html>
+""", encoding="utf-8")
+
+
+def _privacidad(proyecto: Path, site: Path) -> str | None:
+    """Política de privacidad breve y exacta (ES/EN) para sitios que no traen una. Devuelve la ruta o None.
+    Solo es válida si el sitio no envía datos: se comprueba que ningún <form> tenga action y que el JS no haga fetch fuera."""
+    portadas = [p for p in (site / "index.html", site / "es" / "index.html") if p.exists()]
+    if not portadas or any(re.search(r"privac", p.read_text(encoding="utf-8"), re.I) for p in portadas):
+        return None
+    for p in site.rglob("*.html"):
+        if re.search(r'<form[^>]*\saction="', p.read_text(encoding="utf-8")):
+            return None
+    for p in site.rglob("*.js"):
+        if re.search(r"fetch\(\s*['\"]https?://", p.read_text(encoding="utf-8", errors="ignore")):
+            return None
+    analitica = not (proyecto / "seo" / "sin-analytics").exists()
+    creem = (proyecto / "negocio" / "creem-links.json").exists()
+    idx = portadas[0].read_text(encoding="utf-8")
+    hojas = "".join(re.findall(r'<link rel="stylesheet"[^>]*>', idx))
+    icono = (re.search(r'<link rel="icon"[^>]*>', idx) or [""])[0] if re.search(r'<link rel="icon"[^>]*>', idx) else ""
+    tema = "".join(re.findall(r'<script src="[^"]*theme[^"]*"[^>]*></script>', idx))
+    an_es = ("Medimos visitas con Vercel Web Analytics: no usa cookies ni guarda datos personales; solo cuenta páginas vistas, país y tipo de dispositivo de forma agregada."
+             if analitica else "Este sitio no usa analítica.")
+    an_en = ("We count visits with Vercel Web Analytics: it uses no cookies and stores no personal data, only aggregated page views, country and device type."
+             if analitica else "This site uses no analytics.")
+    pago_es = (" Si compras, el pago lo procesa Creem (comerciante registrado) con su propia política de privacidad." if creem else "")
+    pago_en = (" If you buy, Creem (merchant of record) processes the payment under its own privacy policy." if creem else "")
+    (site / "privacidad").mkdir(exist_ok=True)
+    (site / "privacidad" / "index.html").write_text(f"""<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidad · Privacy</title><meta name="robots" content="noindex, follow">
+{icono}{hojas}{tema}</head>
+<body><main id="main" class="wrap">
+<h1>Privacidad</h1>
+<p>Este sitio no usa cookies. Las calculadoras y formularios funcionan en tu navegador y no envían lo que escribes. {an_es}{pago_es}</p>
+<p>El sitio está alojado en Vercel, que guarda registros técnicos del servidor (como la dirección IP) por seguridad. Si nos escribes a <a href="mailto:jeremy@jeiperdservices.com">jeremy@jeiperdservices.com</a> o reservas una llamada, usamos tus datos solo para responderte y puedes pedir que los borremos en cualquier momento.</p>
+<p>Responsable: Jeiperd Solutions (Jeremy López), República Dominicana. <a href="/">Volver al inicio</a></p>
+<h2 lang="en">Privacy</h2>
+<p lang="en">This site uses no cookies. Calculators and forms run in your browser and do not send what you type. {an_en}{pago_en}</p>
+<p lang="en">The site is hosted on Vercel, which keeps technical server logs (such as IP address) for security. If you email <a href="mailto:jeremy@jeiperdservices.com">jeremy@jeiperdservices.com</a> or book a call, we use your details only to reply, and you can ask us to delete them at any time.</p>
+<p lang="en">Controller: Jeiperd Solutions (Jeremy López), Dominican Republic. <a href="/">Back to home</a></p>
+</main></body></html>
+""", encoding="utf-8")
+    return "/privacidad/"
+
+
 def completar(proyecto: Path) -> int:
     proyecto = Path(proyecto)
     site = proyecto / "site"
     host = _host(site)
     # verificación de Google Search Console (archivo de la cuenta de Jeremy; no lo borres o se pierde la verificación)
     (site / GOOGLE_VERIF).write_text(f"google-site-verification: {GOOGLE_VERIF}", encoding="utf-8")
+    _pagina_404(site)
+    ruta_priv = _privacidad(proyecto, site) or ("/privacidad/" if (site / "privacidad" / "index.html").exists()
+                                               and "noindex, follow" in (site / "privacidad" / "index.html").read_text(encoding="utf-8")[:600] else None)
     seo_dir = proyecto / "seo"
     if (seo_dir / "og.png").exists() and not (site / "og.png").exists():
         import shutil
@@ -104,6 +173,9 @@ def completar(proyecto: Path) -> int:
                       else f'<p class="seo-red"><a href="{ORG["url"]}">More services from Jeiperd Solutions</a></p>')
             i = doc.rfind("</footer>")
             doc = doc[:i] + enlace + doc[i:]
+        if ruta_priv and 'class="seo-red"' in doc and f'href="{ruta_priv}"' not in doc:
+            es_p = (re.search(r'<html[^>]*\slang="([^"]+)"', doc, re.I) or [None, "en"])[1].startswith("es")
+            doc = re.sub(r'(<p class="seo-red">.*?)(</p>)', lambda m: m.group(1) + f' · <a href="{ruta_priv}">{"Privacidad" if es_p else "Privacy"}</a>' + m.group(2), doc, count=1, flags=re.S)
         canon = _canonical(doc)
         if not canon and host:
             canon = host + ruta
