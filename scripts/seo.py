@@ -11,7 +11,7 @@ from pathlib import Path
 
 ORG = {"@type": "ProfessionalService", "name": "Jeiperd Solutions", "url": "https://jeiperd-servicios.vercel.app/", "founder": {"@type": "Person", "name": "Jeremy López"}}
 MARCA = "seo-jsonld"
-GOOGLE_VERIF = "google2cf860c57e9ffff8.html"
+GOOGLE_VERIF = "google894f9d2bb0749bda.html"
 INDEXNOW_KEY = "82a7a7e989141bcb33c8e323d47e9f6c"  # gitleaks:allow (clave pública de IndexNow: se sirve en el sitio a propósito)
 ANALYTICS = "/_vercel/insights/script.js"
 
