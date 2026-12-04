@@ -9,12 +9,94 @@ import json
 import re
 from pathlib import Path
 
-ORG = {"@type": "ProfessionalService", "name": "Jeiperd Solutions", "url": "https://jeiperd-servicios.vercel.app/", "founder": {"@type": "Person", "name": "Jeremy López"},
-       "email": "jeremy@jeiperdservices.com", "areaServed": ["US", "ES", "DO"], "availableLanguage": ["en", "es"],
-       "sameAs": ["https://jeiperdsolutions.com/", "https://www.upwork.com/freelancers/~01bc45488b89bdf9de",
-                  "https://contra.com/jeremy_lopez_fjmg9qks", "https://github.com/lopezyjeremy321-gif"]}
-AUTOR = {"@type": "Person", "name": "Jeremy López", "url": "https://jeiperd-servicios.vercel.app/"}
-BOTS_IA = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Bingbot", "Googlebot"]
+def _cargar_negocio() -> dict:
+    """NAP del negocio (nota 128): una sola fuente, D:\\ClaudeBrain\\proyectos\\_negocio.json; <repo>/negocio/nap.json puede sobrescribirlo.
+    Lo vacío no se publica: nada de teléfono ni dirección inventados."""
+    datos = {}
+    aqui = Path(__file__).resolve()
+    for c in (aqui.parent / "_negocio.json", aqui.parents[2] / "_negocio.json" if len(aqui.parents) > 2 else None,
+              aqui.parents[1] / "negocio" / "nap.json" if len(aqui.parents) > 1 else None):
+        if c and c.exists():
+            try:
+                datos |= {k: v for k, v in json.loads(c.read_text(encoding="utf-8")).items() if v not in ("", [], {}, None)}
+            except Exception:  # noqa: BLE001
+                pass
+    return datos
+
+
+NEGOCIO = _cargar_negocio()
+HUB = NEGOCIO.get("url_servicios") or "https://jeiperd-servicios.vercel.app/"  # sitio central con todos los servicios (enlaces del pie, 404, llms.txt)
+
+
+def _org() -> dict:
+    n = NEGOCIO
+    url = n.get("url_principal") or "https://jeiperdsolutions.com/"
+    org = {"@type": "ProfessionalService", "@id": url + "#org", "name": n.get("nombre") or "Jeiperd Solutions", "url": url,
+           "email": n.get("email") or "jeremy@jeiperdservices.com",
+           "founder": {"@type": "Person", "name": n.get("fundador") or "Jeremy López"},
+           "availableLanguage": n.get("idiomas") or ["en", "es"]}
+    logo = n.get("logo")
+    if logo and logo.startswith("https://jeiperdsolutions.com/"):
+        # el logo de la web principal solo se publica si el archivo existe en jeiperd-web (hoy da 404)
+        raiz = Path(__file__).resolve().parents[2] / "jeiperd-web" if len(Path(__file__).resolve().parents) > 2 else None
+        if not any(r and (r / logo.split("jeiperdsolutions.com/", 1)[1]).exists()
+                   for r in (raiz, Path(__file__).resolve().parent / "jeiperd-web")):
+            logo = None
+    if logo:
+        org["logo"] = logo
+    if n.get("telefono"):
+        org["telephone"] = n["telefono"]
+    d = n.get("direccion") or {}
+    dire = {k2: d[k1] for k1, k2 in (("calle", "streetAddress"), ("ciudad", "addressLocality"), ("region", "addressRegion"),
+                                     ("cp", "postalCode"), ("pais", "addressCountry")) if d.get(k1)}
+    if dire:
+        org["address"] = {"@type": "PostalAddress"} | dire
+    if n.get("zona_servicio"):
+        org["areaServed"] = n["zona_servicio"]
+    if n.get("same_as"):
+        org["sameAs"] = n["same_as"]
+    return org
+
+
+ORG = _org()
+ORG_ID = {"@id": ORG["@id"]}
+NEGOCIO_TIPOS = re.compile(r'"@type"\s*:\s*"(Organization|ProfessionalService|LocalBusiness|Corporation|[A-Za-z]*Business)"')
+
+
+def _enlazar_org(doc: str) -> str:
+    """En el JSON-LD propio de la página: provider/publisher → @id del negocio cuando falta."""
+    def nodo(x):
+        if isinstance(x, list):
+            return [nodo(i) for i in x]
+        if not isinstance(x, dict):
+            return x
+        x = {k: nodo(v) for k, v in x.items()}
+        tipo = x.get("@type")
+        tipos = tipo if isinstance(tipo, list) else [tipo]
+        if any(t in ("Service", "Offer") for t in tipos) and "provider" not in x and "seller" not in x:
+            x["provider" if "Service" in tipos else "seller"] = ORG_ID
+        if any(t in ("SoftwareSourceCode", "TechArticle", "WebPage", "BlogPosting", "Article", "CreativeWork", "WebSite") for t in tipos) and "publisher" not in x:
+            x["publisher"] = ORG_ID
+        return x
+
+    def cambia(m):
+        if m.group(1) in ("seo-faq", "seo-breadcrumb", MARCA):
+            return m.group(0)
+        try:
+            d = json.loads(m.group(2))
+        except Exception:  # noqa: BLE001
+            return m.group(0)
+        n = json.dumps(nodo(d), ensure_ascii=False).replace("</", "<\\/")
+        return m.group(0).replace(m.group(2), n)
+
+    return re.sub(r'<script type="application/ld\+json"(?: id="([^"]*)")?>(.*?)</script>', cambia, doc, flags=re.S)
+
+
+AUTOR = {"@type": "Person", "name": NEGOCIO.get("fundador") or "Jeremy López", "url": HUB}
+BOTS_IA = ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Bingbot", "Googlebot",
+           "Google-Extended", "Applebot", "Applebot-Extended"]
+# Content Signals (contentsignals.org): se permite buscar, citar y entrenar, coherente con dejar pasar a GPTBot y Google-Extended (notas 122 y 130)
+CONTENT_SIGNAL = "Content-Signal: search=yes, ai-input=yes, ai-train=yes"
 MARCA = "seo-jsonld"
 HOY = __import__("datetime").date.today().isoformat()
 GOOGLE_VERIF = "google894f9d2bb0749bda.html"
@@ -68,9 +150,9 @@ def _pagina_404(site: Path):
 {icono}{fuentes}{hojas}{tema}</head>
 <body><main id="main" class="wrap">
 <h1>Página no encontrada</h1>
-<p>La dirección que buscas no existe o cambió. <a href="{es_home}">Ir al inicio</a> · <a href="{ORG['url']}es/todos-los-servicios/">Ver todos los servicios de Jeiperd Solutions</a></p>
+<p>La dirección que buscas no existe o cambió. <a href="{es_home}">Ir al inicio</a> · <a href="{HUB}es/todos-los-servicios/">Ver todos los servicios de Jeiperd Solutions</a></p>
 <h2 lang="en">Page not found</h2>
-<p lang="en">This address does not exist or has moved. <a href="/">Go to the home page</a> · <a href="{ORG['url']}all-services/">See all Jeiperd Solutions services</a></p>
+<p lang="en">This address does not exist or has moved. <a href="/">Go to the home page</a> · <a href="{HUB}all-services/">See all Jeiperd Solutions services</a></p>
 </main></body></html>
 """, encoding="utf-8")
 
@@ -79,7 +161,14 @@ def _privacidad(proyecto: Path, site: Path) -> str | None:
     """Política de privacidad breve y exacta (ES/EN) para sitios que no traen una. Devuelve la ruta o None.
     Solo es válida si el sitio no envía datos: se comprueba que ningún <form> tenga action y que el JS no haga fetch fuera."""
     portadas = [p for p in (site / "index.html", site / "es" / "index.html") if p.exists()]
-    if not portadas or any(re.search(r"privac", p.read_text(encoding="utf-8"), re.I) for p in portadas):
+    if not portadas:
+        return None
+    # si la portada ya enlaza una privacidad propia que existe, no se toca; si enlaza /privacidad/ y no existe, se crea
+    for p in portadas:
+        for href in re.findall(r'href="([^"#?]*privac[^"#?]*)"', p.read_text(encoding="utf-8"), re.I):
+            if href.startswith("http") or (site / href.lstrip("/")).exists() or (site / href.lstrip("/") / "index.html").exists():
+                return None
+    if (site / "privacidad" / "index.html").exists() and "Privacidad · Privacy" not in (site / "privacidad" / "index.html").read_text(encoding="utf-8"):
         return None
     for p in site.rglob("*.html"):
         if re.search(r'<form[^>]*\saction="', p.read_text(encoding="utf-8")):
@@ -183,6 +272,161 @@ def _terminos(proyecto: Path, site: Path) -> str | None:
     return "/terminos/"
 
 
+def _sitemap_lastmod(site: Path):
+    """Añade <lastmod> (fecha del build) a cada <url> del sitemap que no lo tenga. Nota 122 / prompt F."""
+    sm = site / "sitemap.xml"
+    if not sm.exists():
+        return
+    t = sm.read_text(encoding="utf-8")
+    n = re.sub(r"(<url>\s*<loc>[^<]+</loc>)(?!\s*<lastmod>)", lambda m: m.group(1) + f"<lastmod>{HOY}</lastmod>", t)
+    if n != t:
+        sm.write_text(n, encoding="utf-8")
+
+
+def _breadcrumb(doc: str, ruta: str, url: str | None, host: str | None, titulo: str, es: bool) -> str:
+    """BreadcrumbList (inicio del idioma → página). Se regenera en cada build; no se pone en las portadas."""
+    doc = re.sub(r'<script type="application/ld\+json" id="seo-breadcrumb">.*?</script>\n?', "", doc, flags=re.S)
+    inicio = "/es/" if ruta.startswith("/es/") else "/"
+    if not host or not url or ruta in ("/", "/es/") or re.sub(r"^https://[^/]+", "", url) in ("/", "/es/"):
+        return doc
+    nombre = re.split(r"\s+[|·–—]\s+", titulo)[0].strip() or titulo
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Inicio" if es else "Home", "item": host + inicio},
+        {"@type": "ListItem", "position": 2, "name": nombre, "item": url}]}
+    s = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+    return doc.replace("</head>", f'<script type="application/ld+json" id="seo-breadcrumb">{s}</script>\n</head>', 1)
+
+
+class _AMarkdown(__import__("html.parser").parser.HTMLParser):
+    """HTML → Markdown sencillo para «Markdown for Agents» (isitagentready, nota 122). Solo el contenido de <main> (o <body>)."""
+    SALTA = {"script", "style", "noscript", "svg", "template", "head", "button", "form", "select", "textarea", "nav"}
+
+    def __init__(self, base):
+        super().__init__(convert_charrefs=True)
+        self.base, self.out, self.salta, self.href, self.lista = base, [], 0, [], 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in self.SALTA or a.get("hidden") is not None or a.get("aria-hidden") == "true":
+            self.salta += 1 if tag not in ("img", "br", "input") else 0
+            return
+        if self.salta:
+            return
+        if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self.out.append("\n\n" + "#" * int(tag[1]) + " ")
+        elif tag in ("p", "div", "section", "article", "header", "footer", "table", "figure", "blockquote", "dl"):
+            self.out.append("\n\n")
+        elif tag in ("ul", "ol"):
+            self.lista += 1
+            self.out.append("\n")
+        elif tag == "li":
+            self.out.append("\n" + "  " * max(self.lista - 1, 0) + "- ")
+        elif tag == "tr":
+            self.out.append("\n| ")
+        elif tag in ("td", "th"):
+            pass
+        elif tag == "br":
+            self.out.append("  \n")
+        elif tag == "summary":
+            self.out.append("\n\n### ")
+        elif tag == "details":
+            self.out.append("\n")
+        elif tag in ("strong", "b"):
+            self.out.append("**")
+        elif tag in ("em", "i"):
+            self.out.append("*")
+        elif tag == "code":
+            self.out.append("`")
+        elif tag == "a":
+            href = a.get("href") or ""
+            if href.startswith("/"):
+                href = self.base + href
+            self.href.append(href)
+            self.out.append("[")
+        elif tag == "img" and a.get("alt"):
+            self.out.append(f"![{a['alt']}]")
+
+    def handle_endtag(self, tag):
+        if tag in self.SALTA:
+            self.salta = max(self.salta - 1, 0)
+            return
+        if self.salta:
+            return
+        if tag in ("strong", "b"):
+            self.out.append("**")
+        elif tag in ("em", "i"):
+            self.out.append("*")
+        elif tag == "code":
+            self.out.append("`")
+        elif tag in ("td", "th"):
+            self.out.append(" | ")
+        elif tag in ("ul", "ol"):
+            self.lista = max(self.lista - 1, 0)
+            self.out.append("\n")
+        elif tag == "summary":
+            self.out.append("\n\n")
+        elif tag == "a" and self.href:
+            h = self.href.pop()
+            self.out.append(f"]({h})" if h and not h.startswith(("javascript:", "#")) else "]")
+        elif tag in ("p", "h1", "h2", "h3", "h4", "h5", "h6", "table", "blockquote"):
+            self.out.append("\n")
+
+    def handle_data(self, data):
+        if not self.salta:
+            self.out.append(re.sub(r"\s+", " ", data))
+
+
+def _markdown(doc: str, url: str, host: str, titulo: str, desc: str, lang: str) -> str:
+    cuerpo = re.search(r"<main\b.*?</main>", doc, re.S | re.I) or re.search(r"<body\b.*?</body>", doc, re.S | re.I)
+    p = _AMarkdown(host or "")
+    p.feed(cuerpo.group(0) if cuerpo else doc)
+    md = "".join(p.out)
+    md = re.sub(r"\[\s*\]\([^)]*\)", "", md)
+    md = re.sub(r"\[([^\]\[]*)\](?!\()", r"\1", md)
+    md = re.sub(r"[ \t]+\n", "\n", md)
+    md = re.sub(r"\n{3,}", "\n\n", md).strip()
+    esc = lambda s: s.replace("\\", "\\\\").replace('"', '\\"')
+    return (f'---\ntitle: "{esc(titulo)}"\ndescription: "{esc(desc)}"\nurl: "{url}"\nlang: "{lang}"\nupdated: "{HOY}"\n---\n\n' + md + "\n")
+
+
+MD_HAS = [[{"type": "header", "key": "accept", "value": "text/markdown"}],
+          [{"type": "header", "key": "accept", "value": ".*text/markdown.*"}]]
+
+
+def _vercel_agentes(site: Path) -> bool:
+    """Markdown for Agents (Accept: text/markdown → index.md) y cabecera Link en la portada (isitagentready, modo Content Site).
+    Vercel aplica los rewrites después de buscar el archivo, así que para «/» hace falta `routes` (antes de handle:filesystem).
+    Convierte headers/redirects simples a routes; si hay algo que no sabe convertir, no toca el archivo y devuelve False."""
+    vj = site / "vercel.json"
+    if not vj.exists() or not (site / "index.md").exists():
+        return False
+    cfg = json.loads(vj.read_text(encoding="utf-8"))
+    if "routes" in cfg:
+        return any(r.get("dest", "").endswith("index.md") for r in cfg["routes"])
+    if set(cfg) - {"headers", "redirects", "cleanUrls", "$schema"} or cfg.get("cleanUrls"):
+        return False
+    simple = re.compile(r"^/[A-Za-z0-9_\-./]*(\(\.\*\))?$")
+    rutas = []
+    for h in cfg.get("headers", []):
+        if not simple.match(h["source"]):
+            return False
+        rutas.append({"src": h["source"], "headers": {x["key"]: x["value"] for x in h["headers"]}, "continue": True})
+    link = ('</llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", '
+            '</index.md>; rel="alternate"; type="text/markdown"')
+    rutas.append({"src": "/", "headers": {"Link": link}, "continue": True})
+    for r in cfg.get("redirects", []):
+        if not simple.match(r["source"]) or "(" in r["source"]:
+            return False
+        rutas.append({"src": r["source"] + "/?", "status": 308 if r.get("permanent", True) else 307, "headers": {"Location": r["destination"]}})
+    for has in MD_HAS:
+        rutas.append({"src": "/(.*/)?", "has": has, "dest": "/$1index.md",
+                      "headers": {"Content-Type": "text/markdown; charset=utf-8", "Vary": "Accept", "X-Robots-Tag": "noindex"}})
+    rutas.append({"src": "/(.*)\\.md", "headers": {"Content-Type": "text/markdown; charset=utf-8", "X-Robots-Tag": "noindex"}, "continue": True})
+    rutas.append({"handle": "filesystem"})
+    vj.write_text(json.dumps({"routes": rutas}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return True
+
+
 FAQ_CSS = """.seo-faq{margin-top:3rem}
 .seo-faq details{margin:.6rem 0}
 .seo-faq summary{cursor:pointer;font-weight:600}
@@ -245,7 +489,12 @@ def completar(proyecto: Path) -> int:
             extra = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in faltan)
             m = re.search(r"^Sitemap:.*$", t, re.M)
             t = (t[:m.start()].rstrip() + "\n\n" + extra + t[m.start():]) if m else (t.rstrip() + "\n\n" + extra)
-            rb.write_text(t, encoding="utf-8")
+        if "Content-Signal:" not in t:
+            t = re.sub(r"^(User-agent:\s*\*\s*)$", lambda m: m.group(1) + "\n" + CONTENT_SIGNAL, t, count=1, flags=re.M)
+        if not re.search(r"^Sitemap:", t, re.M) and host:
+            t = t.rstrip() + f"\n\nSitemap: {host}/sitemap.xml\n"
+        rb.write_text(t, encoding="utf-8")
+    _sitemap_lastmod(site)
     ruta_priv = _privacidad(proyecto, site) or ("/privacidad/" if (site / "privacidad" / "index.html").exists()
                                                and "noindex, follow" in (site / "privacidad" / "index.html").read_text(encoding="utf-8")[:600] else None)
     ruta_term = _terminos(proyecto, site)
@@ -309,8 +558,8 @@ def completar(proyecto: Path) -> int:
         if (host and "jeiperd-servicios" not in host and "jeiperd-servicios.vercel.app" not in doc
                 and "</footer>" in doc and 'class="seo-red"' not in doc):
             es = (re.search(r'<html[^>]*\slang="([^"]+)"', doc, re.I) or [None, "en"])[1].startswith("es")
-            enlace = (f'<p class="seo-red"><a href="{ORG["url"]}es/">Más servicios de Jeiperd Solutions</a></p>' if es
-                      else f'<p class="seo-red"><a href="{ORG["url"]}">More services from Jeiperd Solutions</a></p>')
+            enlace = (f'<p class="seo-red"><a href="{HUB}es/">Más servicios de Jeiperd Solutions</a></p>' if es
+                      else f'<p class="seo-red"><a href="{HUB}">More services from Jeiperd Solutions</a></p>')
             i = doc.rfind("</footer>")
             doc = doc[:i] + enlace + doc[i:]
         if 'class="seo-red"' in doc and WHATSAPP not in doc:
@@ -359,29 +608,42 @@ def completar(proyecto: Path) -> int:
         if not _meta(doc, "twitter:card"):
             nuevas.append(("name", "twitter:card", "summary_large_image" if img else "summary"))
         bloque = "".join(f'<meta {a}="{k}" content="{html.escape(v, quote=True)}">\n' for a, k, v in nuevas)
-        if 'type="application/ld+json"' not in doc:
-            grafo = [ORG | {"@id": ORG["url"] + "#org"},
+        doc = _enlazar_org(doc)
+        propio = re.sub(r'<script type="application/ld\+json" id="(seo-faq|seo-breadcrumb)">.*?</script>', "", doc, flags=re.S)
+        if 'type="application/ld+json"' not in propio:
+            grafo = [ORG,
                      {"@type": "BlogPosting" if es_articulo else "WebPage", "@id": (url or "") + "#pagina", "url": url, "name": titulo,
-                      "description": desc, "inLanguage": lang, "publisher": {"@id": ORG["url"] + "#org"},
+                      "description": desc, "inLanguage": lang, "publisher": ORG_ID,
                       "author": AUTOR, "dateModified": HOY}]
             if links and not es_articulo:
                 grafo.append({"@type": "Service", "name": titulo.split("·")[0].split("|")[0].strip(), "description": desc,
-                              "provider": {"@id": ORG["url"] + "#org"}, "url": url,
+                              "provider": ORG_ID, "url": url,
                               "offers": [{"@type": "Offer", "name": l["nombre"], "price": str(l["precio"]), "priceCurrency": "USD", "url": l["url"],
                                           **({"priceSpecification": {"@type": "UnitPriceSpecification", "price": str(l["precio"]), "priceCurrency": "USD",
                                                                      "unitCode": "MON"}} if l["tipo"] == "mensual" else {})} for l in links]})
             ld = json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False).replace("</", "<\\/")
+            bloque += f'<script type="application/ld+json" id="{MARCA}">{ld}</script>\n'
+        elif not NEGOCIO_TIPOS.search(propio):
+            # la página trae su propio JSON-LD pero no dice quién es el negocio: se añade solo el Organization
+            ld = json.dumps({"@context": "https://schema.org"} | ORG, ensure_ascii=False).replace("</", "<\\/")
             bloque += f'<script type="application/ld+json" id="{MARCA}">{ld}</script>\n'
         # Vercel Web Analytics: sin cookies ni datos personales (no en sitios que prometen «sin analítica hasta decidir»)
         if ANALYTICS not in doc and not (seo_dir / "sin-analytics").exists():
             bloque += f'<script defer src="{ANALYTICS}"></script>\n'
         if bloque:
             doc = doc.replace("</head>", bloque + "</head>", 1)
+        doc = _breadcrumb(doc, ruta, url, host, titulo, lang.startswith("es"))
+        if f.name == "index.html" and host:
+            alt = '<link rel="alternate" type="text/markdown" href="index.md">'
+            if alt not in doc:
+                doc = doc.replace("</head>", alt + "\n</head>", 1)
+            (f.parent / "index.md").write_text(_markdown(doc, url or host + ruta, host, titulo, desc, lang), encoding="utf-8")
         if doc != original:
             f.write_text(doc, encoding="utf-8")
             cambiadas += 1
         if ruta in sitemap or ruta == "/":
             paginas.append((ruta, url, titulo, desc, lang))
+    _vercel_agentes(site)
     # IndexNow (Bing, Yandex, etc.; ChatGPT y Copilot buscan sobre el índice de Bing)
     (site / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     # llms.txt: resumen para asistentes de IA (si el sitio no trae uno propio)
@@ -399,7 +661,7 @@ def completar(proyecto: Path) -> int:
             lineas.append(f"- [{t}]({u}): {d}")
         txt = (f"# {nombre}\n\n> {portada[3]}\n\n## Pages\n" + "\n".join(lineas) +
                f"\n\n## About\n- Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). "
-               f"All services and case studies: {ORG['url']}all-services/\n- Contact: jeremy@jeiperdservices.com\n"
+               f"All services and case studies: {HUB}all-services/\n- Contact: jeremy@jeiperdservices.com\n"
                f"\n<!-- generado por scripts/seo.py -->\n")
         (site / "llms.txt").write_text(txt, encoding="utf-8")
     return cambiadas

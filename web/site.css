@@ -6,7 +6,7 @@
 /* Capa 1 · valores (paleta "sala oscura": tinta, papel, ámbar de proyector, jade) */
 :root{
   --tinta-950:#0e0d12;--tinta-900:#17161d;--tinta-800:#24222c;--tinta-600:#4a4755;--tinta-400:#8c889a;
-  --papel-50:#faf8f3;--papel-100:#f2eee4;--papel-200:#e4ddcc;
+  --papel-50:#f6f7f9;--papel-100:#eceef2;--papel-200:#dde1e7;
   --ambar-300:#ffc86b;--ambar-500:#e39a1c;--ambar-700:#8f5600;
   --jade-300:#7fe0b4;--jade-700:#0f6b4a;--rojo-300:#ff9b9b;--rojo-700:#a51d26;--azul-300:#a9bcff;--azul-700:#2446c4;
 /* Capa 2 · semántica (modo claro) */
@@ -52,6 +52,7 @@ section{padding:40px 0;border-top:1px solid var(--line)}
 .hero h1{font-size:clamp(2rem,5vw,3.4rem);max-width:20ch}
 .hero p{color:var(--hero-muted);max-width:62ch;font-size:1.05rem}
 .chip{display:inline-block;border:1px solid var(--hero-accent);color:var(--hero-accent);border-radius:99px;padding:2px 12px;font-size:.85rem;margin-bottom:14px;font-family:"JetBrains Mono",monospace}
+.link-sec{color:var(--link);font-weight:700;text-underline-offset:3px}
 .cta{display:inline-block;background:var(--btn-bg);color:var(--btn-text);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:var(--radius-sm)}
 .cta:hover{filter:brightness(1.05)}
 

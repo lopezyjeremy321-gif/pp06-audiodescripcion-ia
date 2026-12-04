@@ -24,8 +24,8 @@ E = html.escape
 T = {
     "en": {
         "path": "/", "other": "/es/", "other_label": "Español",
-        "title": "Audio description in English and Spanish (WCAG 1.2.5) · PP06",
-        "desc": "AI-assisted audio description for accessibility vendors and captioning companies: descriptions drafted by AI, reviewed and approved by a person, voiced in English and Spanish, with standard and extended versions and WebVTT files.",
+        "title": "Audio description for captioning vendors | Jeiperd",
+        "desc": "White-label AI-assisted audio description in English and Spanish, approved by a person, with WebVTT. US$6.50–10 per minute. Send a video for a sample.",
         "skip": "Skip to content", "tag": "PP06 · Audio description",
         "chip": "WCAG 2.1 AA · SC 1.2.5",
         "h1": "Audio description in English and Spanish, approved by a person.",
@@ -68,8 +68,8 @@ T = {
     },
     "es": {
         "path": "/es/", "other": "/", "other_label": "English",
-        "title": "Audiodescripción en inglés y español (WCAG 1.2.5) · PP06",
-        "desc": "Audiodescripción asistida por IA para proveedores de accesibilidad y de subtítulos: la IA redacta, una persona revisa y aprueba, y se entrega con voz en inglés y español, versión estándar y extendida y archivos WebVTT.",
+        "title": "Audiodescripción para proveedores de subtítulos | Jeiperd",
+        "desc": "Audiodescripción con IA en marca blanca, en inglés y español, aprobada por una persona y con WebVTT. Envía un video de 3 minutos para una muestra.",
         "skip": "Saltar al contenido", "tag": "PP06 · Audiodescripción",
         "chip": "WCAG 2.1 AA · criterio 1.2.5",
         "h1": "Audiodescripción en inglés y español, aprobada por una persona.",
@@ -247,7 +247,7 @@ def page(lang: str, res: dict, review: dict, salida: dict) -> str:
 <script type="application/ld+json">{json.dumps([ld, vid], ensure_ascii=False)}</script></head>
 <body><a class="skip" href="#main">{t["skip"]}</a>
 <header class="hallmark"><div class="bar"><span class="tag"><span class="seal" aria-hidden="true"></span>{t["tag"]}</span><a href="{t["other"]}" hreflang="{"es" if lang == "en" else "en"}" lang="{"es" if lang == "en" else "en"}">{t["other_label"]}</a></div>
-<div class="hero"><span class="chip">{t["chip"]}</span><h1>{t["h1"]}</h1><p>{E(t["hero"])}</p>
+<div class="hero"><h1>{t["h1"]}</h1><p>{E(t["hero"])}</p>
 <p><a class="cta" href="mailto:{MAIL}?subject={"Audio%20description%20sample" if lang == "en" else "Muestra%20de%20audiodescripci%C3%B3n"}">{t["cta"]}</a></p></div></header>
 <main id="main" class="wrap">
 <section aria-labelledby="h-player"><h2 id="h-player">{t["player_h"]}</h2><p class="lead">{E(t["player_p"])}</p>
@@ -276,7 +276,7 @@ def page(lang: str, res: dict, review: dict, salida: dict) -> str:
 <section aria-labelledby="h-why"><h2 id="h-why">{t["why_h"]}</h2><ul class="note">{"".join(f"<li>{E(x)}</li>" for x in t["why"])}</ul>
 <h3 class="h-sub">{t["who_h"]}</h3><p>{E(t["who"])}</p></section>
 <section aria-labelledby="h-how"><h2 id="h-how">{t["how_h"]}</h2><ol class="steps">{"".join(f"<li>{E(x)}</li>" for x in t["steps"])}</ol></section>
-<section aria-labelledby="h-price"><h2 id="h-price">{t["price_h"]}</h2><p>{E(t["price"])}</p><p><a class="cta" href="{CAL}">{t["book"]}</a></p></section>
+<section aria-labelledby="h-price"><h2 id="h-price">{t["price_h"]}</h2><p>{E(t["price"])}</p><p><a class="link-sec" href="{CAL}">{t["book"]}</a></p></section>
 <section aria-labelledby="h-note"><h2 id="h-note">{t["note_h"]}</h2><ul class="note">{"".join(f"<li>{E(x)}</li>" for x in notes)}</ul>
 <h3 class="h-sub">{t["limits_h"]}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in limits)}</ul>
 <p>{t["docs"].format(r=REPO)}</p></section>
