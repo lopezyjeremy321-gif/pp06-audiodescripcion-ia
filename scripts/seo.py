@@ -118,48 +118,65 @@ def _privacidad(proyecto: Path, site: Path) -> str | None:
     return "/privacidad/"
 
 
+TERMINOS_ES = [
+    ("Quién opera este sitio", "Jeiperd Solutions, de Jeremy López, en la República Dominicana. Al usar el sitio o contratar un servicio aceptas estos términos."),
+    ("Servicios y alcance", "Cada servicio incluye lo que dice su página. Antes de empezar se acuerda una propuesta escrita con el alcance, el plazo y el precio. Si la página y la propuesta no coinciden, vale la propuesta."),
+    ("Precios y pagos", "Los precios están en dólares estadounidenses y son de partida. Los pagos en línea los procesa Creem como comerciante registrado; también se aplican sus condiciones de compra. Cuando un servicio pide depósito, el resto se paga a la entrega."),
+    ("Cancelación y reembolsos", "Si cancelas antes de que empiece el trabajo, se devuelve lo pagado menos las comisiones del procesador de pago. Una vez empezado, se cobra el trabajo hecho hasta ese día. Los planes mensuales se cancelan con 30 días de aviso y no se reembolsan los meses ya cursados."),
+    ("Lo que necesitamos de ti", "Información correcta, los accesos acordados a tiempo y, para revisiones de seguridad, la autorización escrita del dueño de cada dominio o sistema. Los retrasos en esos puntos mueven los plazos."),
+    ("Propiedad de lo entregado", "Al pagar por completo, los entregables hechos para ti pasan a ser tuyos. Las herramientas, plantillas y métodos propios de Jeiperd Solutions siguen siendo suyos, y el código abierto mantiene su licencia."),
+    ("Confidencialidad", "Tus documentos y datos se usan solo para el trabajo acordado, no se publican ni se guardan en repositorios públicos, y se borran a los 30 días de terminar salvo que pidas otra cosa por escrito."),
+    ("Sin garantías de resultado", "No prometemos posiciones en buscadores, ingresos, ausencia total de fallos ni cumplimiento de ninguna ley. Nada de este sitio es asesoría legal, fiscal ni financiera. Las demos usan datos ficticios."),
+    ("Límite de responsabilidad", "En la medida que lo permita la ley, la responsabilidad total por un servicio se limita a lo que pagaste por él en los 3 meses anteriores al reclamo, y no cubre daños indirectos como pérdida de ventas o de datos."),
+    ("Enlaces de terceros", "Los enlaces a otros sitios se dan como referencia. Esos sitios tienen sus propias condiciones y no los controlamos."),
+    ("Ley aplicable y cambios", "Estos términos se rigen por las leyes de la República Dominicana. Pueden actualizarse; la fecha de abajo indica la última versión, y los trabajos ya acordados siguen con los términos vigentes al firmar."),
+]
+TERMINOS_EN = [
+    ("Who runs this site", "Jeiperd Solutions, run by Jeremy López in the Dominican Republic. By using the site or hiring a service you accept these terms."),
+    ("Services and scope", "Each service includes what its page says. Before work starts we agree on a written proposal with scope, timeline and price. If the page and the proposal differ, the proposal wins."),
+    ("Prices and payment", "Prices are in US dollars and are starting prices. Online payments are processed by Creem as merchant of record, and its purchase terms also apply. When a service asks for a deposit, the balance is due on delivery."),
+    ("Cancellation and refunds", "If you cancel before work starts, you get back what you paid minus payment processor fees. Once work has started, the work done up to that day is charged. Monthly plans cancel with 30 days' notice; months already started are not refunded."),
+    ("What we need from you", "Accurate information, the agreed access on time and, for security reviews, written authorization from the owner of each domain or system. Delays on these move the timeline."),
+    ("Ownership of deliverables", "Once paid in full, the deliverables made for you are yours. Jeiperd Solutions keeps its own tools, templates and methods, and open-source code keeps its license."),
+    ("Confidentiality", "Your documents and data are used only for the agreed work, are never published or kept in public repositories, and are deleted 30 days after the work ends unless you ask otherwise in writing."),
+    ("No guaranteed results", "We do not promise search rankings, revenue, error-free systems or compliance with any law. Nothing on this site is legal, tax or financial advice. Demos use fictitious data."),
+    ("Limitation of liability", "To the extent the law allows, total liability for a service is limited to what you paid for it in the 3 months before the claim, and excludes indirect damages such as lost sales or data."),
+    ("Third-party links", "Links to other sites are for reference. Those sites have their own terms and we do not control them."),
+    ("Governing law and changes", "These terms are governed by the laws of the Dominican Republic. They may be updated; the date below shows the latest version, and work already agreed keeps the terms in force when it was signed."),
+]
+
+
 def _terminos(proyecto: Path, site: Path) -> str | None:
-    """Términos de uso breves (ES/EN) si el sitio no trae unos. Nota 123, punto 2. Revisar con Jeremy antes de cambiar el fondo."""
+    """Términos de uso (ES/EN) con las cláusulas habituales de una empresa de servicios. Nota 123, punto 2.
+    Se regeneran si el archivo lo creó este script; si el sitio trae unos propios, no se tocan."""
     portadas = [p for p in (site / "index.html", site / "es" / "index.html") if p.exists()]
     if not portadas:
         return None
-    if (site / "terminos" / "index.html").exists():
+    destino = site / "terminos" / "index.html"
+    if destino.exists() and "Términos de uso · Terms of use" not in destino.read_text(encoding="utf-8"):
         return "/terminos/"
-    if any(re.search(r'href="[^"]*(terms|terminos|términos)', p.read_text(encoding="utf-8"), re.I) for p in portadas):
+    if not destino.exists() and any(re.search(r'href="(?!/terminos/")[^"]*(terms|terminos|términos)', p.read_text(encoding="utf-8"), re.I) for p in portadas):
         return None
-    creem = (proyecto / "negocio" / "creem-links.json").exists()
     idx = portadas[0].read_text(encoding="utf-8")
     hojas = "".join(re.findall(r'<link rel="stylesheet"[^>]*>', idx))
-    icono = (re.search(r'<link rel="icon"[^>]*>', idx) or [""])[0] if re.search(r'<link rel="icon"[^>]*>', idx) else ""
+    m_ic = re.search(r'<link rel="icon"[^>]*>', idx)
+    icono = m_ic.group(0) if m_ic else ""
     tema = "".join(re.findall(r'<script src="[^"]*theme[^"]*"[^>]*></script>', idx))
-    pago_es = ("<li>Pagos: los procesa Creem como comerciante registrado. Al pagar se aplican también sus condiciones de compra y reembolso.</li>" if creem else "")
-    pago_en = ("<li>Payments: Creem processes them as merchant of record. Its purchase and refund terms also apply when you pay.</li>" if creem else "")
-    (site / "terminos").mkdir(exist_ok=True)
-    (site / "terminos" / "index.html").write_text(f"""<!doctype html>
+    bloque = lambda filas, h: "".join(f"<{h}>{html.escape(t)}</{h}>\n<p>{html.escape(x)}</p>\n" for t, x in filas)
+    contacto_es = '<p>Dudas: <a href="mailto:jeremy@jeiperdservices.com">jeremy@jeiperdservices.com</a>. <a href="/">Volver al inicio</a></p>'
+    contacto_en = '<p>Questions: <a href="mailto:jeremy@jeiperdservices.com">jeremy@jeiperdservices.com</a>. <a href="/">Back to home</a></p>'
+    destino.parent.mkdir(exist_ok=True)
+    destino.write_text(f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Términos de uso · Terms of use</title><meta name="robots" content="noindex, follow">
 {icono}{hojas}{tema}</head>
 <body><main id="main" class="wrap">
 <h1>Términos de uso</h1>
-<ul>
-<li>Este sitio lo opera Jeiperd Solutions (Jeremy López), República Dominicana.</li>
-<li>Alcance y precio: los que dice cada página o la propuesta escrita que acordemos. Si no coinciden, manda la propuesta escrita.</li>
-<li>Las demos y ejemplos usan datos ficticios y sirven para mostrar cómo funciona el servicio.</li>
-<li>No prometemos posiciones en buscadores, ingresos ni cumplimiento de ninguna ley. Nada de este sitio es asesoría legal, fiscal ni financiera.</li>
-{pago_es}
-<li>El contenido es de Jeiperd Solutions salvo lo que se indica como de terceros. El código abierto lleva su propia licencia.</li>
-<li>Dudas: <a href="mailto:jeremy@jeiperdservices.com">jeremy@jeiperdservices.com</a>. <a href="/">Volver al inicio</a></li>
-</ul>
-<h2 lang="en">Terms of use</h2>
-<ul lang="en">
-<li>This site is run by Jeiperd Solutions (Jeremy López), Dominican Republic.</li>
-<li>Scope and price: as stated on each page or in the written proposal we agree on. If they differ, the written proposal wins.</li>
-<li>Demos and examples use fictitious data and show how the service works.</li>
-<li>We do not promise search rankings, revenue or compliance with any law. Nothing on this site is legal, tax or financial advice.</li>
-{pago_en}
-<li>Content belongs to Jeiperd Solutions unless marked as third-party. Open-source code carries its own license.</li>
-<li>Questions: <a href="mailto:jeremy@jeiperdservices.com">jeremy@jeiperdservices.com</a>. <a href="/">Back to home</a></li>
-</ul>
+{bloque(TERMINOS_ES, "h2")}{contacto_es}
+<section lang="en" aria-labelledby="t-en">
+<h2 id="t-en">Terms of use</h2>
+{bloque(TERMINOS_EN, "h3")}{contacto_en}
+</section>
 <p>Actualizado / Updated: {HOY}</p>
 </main></body></html>
 """, encoding="utf-8")
