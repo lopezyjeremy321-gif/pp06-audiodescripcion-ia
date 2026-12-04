@@ -1,0 +1,54 @@
+{
+  "/": [
+    {
+      "q": "How much does English or Spanish audio description cost per minute of video?",
+      "a": "Standard audio description costs US$6.50–10 per finished minute, depending on how busy the picture is. Extended description and rush jobs are quoted separately, and the 3-minute sample is free."
+    },
+    {
+      "q": "What files do I get with an audio description order for my video backlog?",
+      "a": "A description-only track, a mixed version, an extended version, WebVTT description and caption files, and a descriptive transcript."
+    },
+    {
+      "q": "Are the audio descriptions written by AI or by a person?",
+      "a": "AI drafts short, present-tense descriptions from key frames, then a person checks every description in the editor next to the picture. Nothing is produced until everything is approved."
+    },
+    {
+      "q": "Do I need caption files before you can add audio description to my videos?",
+      "a": "Yes, a job needs captions first. In the demo, speech recognition alone heard only 11 of 17 dialogue lines over the music, and the caption file is what keeps descriptions off the dialogue."
+    },
+    {
+      "q": "Does adding audio description make my videos meet WCAG 2.1 AA?",
+      "a": "Not on its own. Audio description covers success criterion 1.2.5, one requirement of WCAG 2.1 AA; the rest of the page, the player and the documents still need their own review."
+    },
+    {
+      "q": "Can I resell audio description to my university and government clients under my brand?",
+      "a": "Yes, delivery is white-label for accessibility vendors and captioning companies. Client videos are handled under NDA and deleted 30 days after delivery."
+    }
+  ],
+  "/es/": [
+    {
+      "q": "¿Cuánto cuesta la audiodescripción en inglés o en español por minuto de video?",
+      "a": "La audiodescripción estándar cuesta US$6,50–10 por minuto terminado, según cuánto pase en la imagen. La extendida y las urgencias se cotizan aparte, y la muestra de 3 minutos es gratis."
+    },
+    {
+      "q": "¿Qué archivos recibo al encargar audiodescripción para mis videos pendientes?",
+      "a": "Una pista solo de descripciones, una versión mezclada, una versión extendida, archivos WebVTT de descripciones y subtítulos, y una transcripción descriptiva."
+    },
+    {
+      "q": "¿Las audiodescripciones las escribe la IA o una persona?",
+      "a": "La IA redacta borradores cortos, en presente, a partir de fotogramas clave, y luego una persona revisa cada descripción en el editor junto a la imagen. No se produce nada hasta que todo está aprobado."
+    },
+    {
+      "q": "¿Necesito tener subtítulos antes de pedir la audiodescripción de mis videos?",
+      "a": "Sí, un trabajo necesita subtítulos primero. En la demo, el reconocimiento de voz solo oyó 11 de 17 frases por encima de la música, y lo que mantiene las descripciones fuera del diálogo es el archivo de subtítulos."
+    },
+    {
+      "q": "¿Con la audiodescripción mis videos ya cumplen WCAG 2.1 AA?",
+      "a": "No por sí sola. La audiodescripción cubre el criterio 1.2.5, que es un requisito de WCAG 2.1 AA; el resto de la página, el reproductor y los documentos necesitan su propia revisión."
+    },
+    {
+      "q": "¿Puedo revender la audiodescripción a mis clientes universitarios y de gobierno con mi marca?",
+      "a": "Sí, la entrega es en marca blanca para proveedores de accesibilidad y empresas de subtítulos. Los videos de clientes se tratan bajo NDA y se borran 30 días después de la entrega."
+    }
+  ]
+}

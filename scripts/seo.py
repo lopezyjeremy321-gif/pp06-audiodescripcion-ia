@@ -118,6 +118,101 @@ def _privacidad(proyecto: Path, site: Path) -> str | None:
     return "/privacidad/"
 
 
+def _terminos(proyecto: Path, site: Path) -> str | None:
+    """Términos de uso breves (ES/EN) si el sitio no trae unos. Nota 123, punto 2. Revisar con Jeremy antes de cambiar el fondo."""
+    portadas = [p for p in (site / "index.html", site / "es" / "index.html") if p.exists()]
+    if not portadas:
+        return None
+    if (site / "terminos" / "index.html").exists():
+        return "/terminos/"
+    if any(re.search(r'href="[^"]*(terms|terminos|términos)', p.read_text(encoding="utf-8"), re.I) for p in portadas):
+        return None
+    creem = (proyecto / "negocio" / "creem-links.json").exists()
+    idx = portadas[0].read_text(encoding="utf-8")
+    hojas = "".join(re.findall(r'<link rel="stylesheet"[^>]*>', idx))
+    icono = (re.search(r'<link rel="icon"[^>]*>', idx) or [""])[0] if re.search(r'<link rel="icon"[^>]*>', idx) else ""
+    tema = "".join(re.findall(r'<script src="[^"]*theme[^"]*"[^>]*></script>', idx))
+    pago_es = ("<li>Pagos: los procesa Creem como comerciante registrado. Al pagar se aplican también sus condiciones de compra y reembolso.</li>" if creem else "")
+    pago_en = ("<li>Payments: Creem processes them as merchant of record. Its purchase and refund terms also apply when you pay.</li>" if creem else "")
+    (site / "terminos").mkdir(exist_ok=True)
+    (site / "terminos" / "index.html").write_text(f"""<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Términos de uso · Terms of use</title><meta name="robots" content="noindex, follow">
+{icono}{hojas}{tema}</head>
+<body><main id="main" class="wrap">
+<h1>Términos de uso</h1>
+<ul>
+<li>Este sitio lo opera Jeiperd Solutions (Jeremy López), República Dominicana.</li>
+<li>Alcance y precio: los que dice cada página o la propuesta escrita que acordemos. Si no coinciden, manda la propuesta escrita.</li>
+<li>Las demos y ejemplos usan datos ficticios y sirven para mostrar cómo funciona el servicio.</li>
+<li>No prometemos posiciones en buscadores, ingresos ni cumplimiento de ninguna ley. Nada de este sitio es asesoría legal, fiscal ni financiera.</li>
+{pago_es}
+<li>El contenido es de Jeiperd Solutions salvo lo que se indica como de terceros. El código abierto lleva su propia licencia.</li>
+<li>Dudas: <a href="mailto:jeremy@jeiperdservices.com">jeremy@jeiperdservices.com</a>. <a href="/">Volver al inicio</a></li>
+</ul>
+<h2 lang="en">Terms of use</h2>
+<ul lang="en">
+<li>This site is run by Jeiperd Solutions (Jeremy López), Dominican Republic.</li>
+<li>Scope and price: as stated on each page or in the written proposal we agree on. If they differ, the written proposal wins.</li>
+<li>Demos and examples use fictitious data and show how the service works.</li>
+<li>We do not promise search rankings, revenue or compliance with any law. Nothing on this site is legal, tax or financial advice.</li>
+{pago_en}
+<li>Content belongs to Jeiperd Solutions unless marked as third-party. Open-source code carries its own license.</li>
+<li>Questions: <a href="mailto:jeremy@jeiperdservices.com">jeremy@jeiperdservices.com</a>. <a href="/">Back to home</a></li>
+</ul>
+<p>Actualizado / Updated: {HOY}</p>
+</main></body></html>
+""", encoding="utf-8")
+    return "/terminos/"
+
+
+FAQ_CSS = """.seo-faq{margin-top:3rem}
+.seo-faq details{margin:.6rem 0}
+.seo-faq summary{cursor:pointer;font-weight:600}
+.seo-faq details p{margin:.4rem 0 0}
+.seo-act{font-size:.85em;opacity:.85}
+"""
+
+
+def _faq(doc: str, preguntas: list, es: bool) -> str:
+    """Sección de preguntas frecuentes (pregunta en h3, respuesta en la primera línea) + FAQPage. Nota 121 y SEO-GEO-PLAN."""
+    doc = re.sub(r"<!--seo-faq-->.*?<!--/seo-faq-->\n?", "", doc, flags=re.S)
+    doc = re.sub(r'<details class="seo-q">.*?</details>\n?', "", doc, flags=re.S)
+    doc = re.sub(r'<script type="application/ld\+json" id="seo-faq">.*?</script>\n?', "", doc, flags=re.S)
+    if not preguntas:
+        return doc
+    cuerpo = "".join(f'<details class="seo-q"><summary>{html.escape(p["q"], quote=False)}</summary><p>{html.escape(p["a"], quote=False)}</p></details>\n'
+                     for p in preguntas)
+    m = re.search(r'<section[^>]*aria-labelledby="h-faq"[^>]*>.*?</section>', doc, re.S)
+    if m:  # la página ya tiene su sección de preguntas: se añaden al final de sus <details>, con el mismo estilo
+        sec = m.group(0)
+        j = sec.rfind("</details>")
+        j = j + len("</details>") if j >= 0 else sec.rfind("</section>")
+        sec = sec[:j] + "\n" + cuerpo + sec[j:]
+        doc = doc[:m.start()] + sec + doc[m.end():]
+        bloque = sec
+    else:
+        seccion = (f'<!--seo-faq--><section class="seo-faq" aria-labelledby="seo-faq-t">\n'
+                   f'<h2 id="seo-faq-t">{"Preguntas frecuentes" if es else "Frequently asked questions"}</h2>\n{cuerpo}</section><!--/seo-faq-->\n')
+        if "</main>" in doc:
+            i = doc.rfind("</main>")
+        elif "<footer" in doc:
+            i = doc.rfind("<footer")
+        else:
+            i = doc.rfind("</body>")
+        doc = doc[:i] + seccion + doc[i:]
+        bloque = seccion
+    texto = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+    todas = [(texto(q), texto(a)) for q, a in re.findall(r"<summary>(.*?)</summary>\s*<p>(.*?)</p>", bloque, re.S)]
+    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in todas]},
+        ensure_ascii=False).replace("</", "<\\/")
+    doc = doc.replace("</head>", f'<script type="application/ld+json" id="seo-faq">{ld}</script>\n</head>', 1)
+    if 'href="/seo-faq.css"' not in doc:
+        doc = doc.replace("</head>", '<link rel="stylesheet" href="/seo-faq.css">\n</head>', 1)
+    return doc
+
+
 def completar(proyecto: Path) -> int:
     proyecto = Path(proyecto)
     site = proyecto / "site"
@@ -136,7 +231,19 @@ def completar(proyecto: Path) -> int:
             rb.write_text(t, encoding="utf-8")
     ruta_priv = _privacidad(proyecto, site) or ("/privacidad/" if (site / "privacidad" / "index.html").exists()
                                                and "noindex, follow" in (site / "privacidad" / "index.html").read_text(encoding="utf-8")[:600] else None)
+    ruta_term = _terminos(proyecto, site)
     seo_dir = proyecto / "seo"
+    faqs = json.loads((seo_dir / "faq.json").read_text(encoding="utf-8")) if (seo_dir / "faq.json").exists() else {}
+    # / y /es/ suelen ser copias de la página de servicio a la que apunta su canonical: esa página recibe las mismas preguntas
+    _tx0 = json.loads((seo_dir / "textos.json").read_text(encoding="utf-8")) if (seo_dir / "textos.json").exists() else {}
+    for _r in list(faqs):
+        _f = site / _r.lstrip("/") / "index.html"
+        if _f.exists():
+            _c = (_tx0.get(_r) or {}).get("canonical") or _canonical(_f.read_text(encoding="utf-8")) or ""
+            _p = re.sub(r"^https://[^/]+", "", _c) or "/"
+            if _c and _p not in faqs:
+                faqs[_p] = faqs[_r]
+    (site / "seo-faq.css").write_text(FAQ_CSS, encoding="utf-8")
     if (seo_dir / "og.png").exists() and not (site / "og.png").exists():
         import shutil
         shutil.copy(seo_dir / "og.png", site / "og.png")
@@ -194,6 +301,19 @@ def completar(proyecto: Path) -> int:
         if ruta_priv and 'class="seo-red"' in doc and f'href="{ruta_priv}"' not in doc:
             es_p = (re.search(r'<html[^>]*\slang="([^"]+)"', doc, re.I) or [None, "en"])[1].startswith("es")
             doc = re.sub(r'(<p class="seo-red">.*?)(</p>)', lambda m: m.group(1) + f' · <a href="{ruta_priv}">{"Privacidad" if es_p else "Privacy"}</a>' + m.group(2), doc, count=1, flags=re.S)
+        es_d = (re.search(r'<html[^>]*\slang="([^"]+)"', doc, re.I) or [None, "en"])[1].startswith("es")
+        if ruta_term and 'class="seo-red"' in doc and f'href="{ruta_term}"' not in doc:
+            doc = re.sub(r'(<p class="seo-red">.*?)(</p>)', lambda m: m.group(1) + f' · <a href="{ruta_term}">{"Términos" if es_d else "Terms"}</a>' + m.group(2), doc, count=1, flags=re.S)
+        # fecha de actualización y autor visibles (SEO-GEO-PLAN: señal de confianza para buscadores e IA)
+        doc = re.sub(r'<p class="seo-act">.*?</p>', "", doc, flags=re.S)
+        if "</footer>" in doc:
+            act = (f'<p class="seo-act">Actualizado el {HOY} · Por Jeremy López, Jeiperd Solutions</p>' if es_d
+                   else f'<p class="seo-act">Updated {HOY} · By Jeremy López, Jeiperd Solutions</p>')
+            i = doc.rfind("</footer>")
+            doc = doc[:i] + act + doc[i:]
+            if 'href="/seo-faq.css"' not in doc:
+                doc = doc.replace("</head>", '<link rel="stylesheet" href="/seo-faq.css">\n</head>', 1)
+        doc = _faq(doc, faqs.get(ruta, []), es_d)
         canon = _canonical(doc)
         if not canon and host:
             canon = host + ruta
