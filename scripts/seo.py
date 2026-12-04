@@ -25,6 +25,51 @@ def _cargar_negocio() -> dict:
 
 
 NEGOCIO = _cargar_negocio()
+
+
+def _cargar_centro() -> dict:
+    """_centro_servicios.json (PLAN-POSICIONAR-SERVICIOS-SIN-DOMINIO): servicio → página del centro, repos y texto con precio."""
+    aqui = Path(__file__).resolve()
+    for c in (aqui.parent / "_centro_servicios.json", aqui.parents[2] / "_centro_servicios.json" if len(aqui.parents) > 2 else None):
+        if c and c.exists():
+            try:
+                return json.loads(c.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                return {}
+    return {}
+
+
+CENTRO = _cargar_centro()
+CONTRATAR_CSS = """.seo-contratar{margin:2.5rem 0 1.5rem;padding:1rem 1.25rem;border:1px solid currentColor;border-radius:.5rem}
+.seo-contratar p{margin:0}
+.seo-contratar a{font-weight:600}
+"""
+
+
+def _contratar(doc: str, repo: str, host: str, es: bool) -> str:
+    """Bloque visible «contratar este servicio» antes del pie, que lleva a la página del servicio en el centro.
+    Las webs que no son de un servicio del centro solo cambian el enlace del pie al directorio de todos los servicios.
+    Sin canonical cruzado: cada web conserva su URL."""
+    doc = re.sub(r'<div class="seo-contratar">.*?</div>\n?', "", doc, flags=re.S)
+    centro = (CENTRO.get("centro") or "").rstrip("/")
+    if not centro or (host and centro.split("//")[-1] in host):
+        return doc
+    lang = "es" if es else "en"
+    dire = (CENTRO.get("directorio") or {}).get(lang)
+    if dire:
+        txt = "Todos los servicios de Jeiperd Solutions" if es else "All services from Jeiperd Solutions"
+        doc = re.sub(r'(<p class="seo-red"><a href=")[^"]*(">)[^<]*(</a>)', lambda m: m.group(1) + centro + dire + m.group(2) + txt + m.group(3),
+                     doc, count=1)
+    serv = next((s for s in (CENTRO.get("servicios") or {}).values() if repo in s.get("repos", [])), None)
+    if serv and serv.get(lang) and (serv.get("texto") or {}).get(lang) and "<footer" in doc:
+        enlace = "Contratar este servicio" if es else "Hire this service"
+        bloque = (f'<div class="seo-contratar"><p>{html.escape(serv["texto"][lang], quote=False)}. '
+                  f'<a href="{centro}{serv[lang]}">{enlace}</a></p></div>\n')
+        # dentro del <footer> (al principio), para que quede en un landmark (axe: region) y se vea justo antes del pie
+        i = doc.rfind("<footer")
+        j = doc.find(">", i) + 1
+        doc = doc[:j] + "\n" + bloque + doc[j:]
+    return doc
 HUB = NEGOCIO.get("url_servicios") or "https://jeiperd-servicios.vercel.app/"  # sitio central con todos los servicios (enlaces del pie, 404, llms.txt)
 
 
@@ -474,6 +519,28 @@ def _faq(doc: str, preguntas: list, es: bool) -> str:
     return doc
 
 
+def _entidad(seo_dir: Path):
+    """seo/entidad.json: un nodo JSON-LD, una lista de nodos, o {"nodos": [...], "rutas": ["/", "/es/", ...]}.
+    Tipos admitidos: Service, SoftwareSourceCode, TechArticle. Se añaden al @graph de esas rutas (por defecto / y /es/)
+    con provider (Service) o publisher (los demás) apuntando al negocio. Un nodo de otro tipo se ignora."""
+    f = seo_dir / "entidad.json"
+    if not f.exists():
+        return [], set()
+    d = json.loads(f.read_text(encoding="utf-8"))
+    rutas = ["/", "/es/"]
+    if isinstance(d, dict) and ("nodos" in d or "rutas" in d):
+        rutas = d.get("rutas") or rutas
+        d = d.get("nodos") or []
+    nodos = []
+    for n in d if isinstance(d, list) else [d]:
+        if not isinstance(n, dict) or n.get("@type") not in ("Service", "SoftwareSourceCode", "TechArticle"):
+            continue
+        n = {k: v for k, v in n.items() if k != "@context"}
+        n.setdefault("provider" if n["@type"] == "Service" else "publisher", ORG_ID)
+        nodos.append(n)
+    return nodos, set(rutas)
+
+
 def completar(proyecto: Path) -> int:
     proyecto = Path(proyecto)
     site = proyecto / "site"
@@ -509,7 +576,7 @@ def completar(proyecto: Path) -> int:
             _p = re.sub(r"^https://[^/]+", "", _c) or "/"
             if _c and _p not in faqs:
                 faqs[_p] = faqs[_r]
-    (site / "seo-faq.css").write_text(FAQ_CSS, encoding="utf-8")
+    (site / "seo-faq.css").write_text(FAQ_CSS + CONTRATAR_CSS, encoding="utf-8")
     if (seo_dir / "og.png").exists() and not (site / "og.png").exists():
         import shutil
         shutil.copy(seo_dir / "og.png", site / "og.png")
@@ -520,6 +587,7 @@ def completar(proyecto: Path) -> int:
     lj = proyecto / "negocio" / "creem-links.json"
     if lj.exists():
         links = json.loads(lj.read_text(encoding="utf-8"))
+    entidad, rutas_ent = _entidad(seo_dir)
     sitemap = set()
     if (site / "sitemap.xml").exists():
         sitemap = {re.sub(r"^https://[^/]+", "", u) or "/" for u in re.findall(r"<loc>([^<]+)</loc>", (site / "sitemap.xml").read_text(encoding="utf-8"))}
@@ -579,6 +647,7 @@ def completar(proyecto: Path) -> int:
             doc = doc[:i] + act + doc[i:]
             if 'href="/seo-faq.css"' not in doc:
                 doc = doc.replace("</head>", '<link rel="stylesheet" href="/seo-faq.css">\n</head>', 1)
+        doc = _contratar(doc, proyecto.resolve().name, host or "", es_d)
         doc = _faq(doc, faqs.get(ruta, []), es_d)
         canon = _canonical(doc)
         if not canon and host:
@@ -610,6 +679,7 @@ def completar(proyecto: Path) -> int:
         bloque = "".join(f'<meta {a}="{k}" content="{html.escape(v, quote=True)}">\n' for a, k, v in nuevas)
         doc = _enlazar_org(doc)
         propio = re.sub(r'<script type="application/ld\+json" id="(seo-faq|seo-breadcrumb)">.*?</script>', "", doc, flags=re.S)
+        extra = entidad if ruta in rutas_ent else []
         if 'type="application/ld+json"' not in propio:
             grafo = [ORG,
                      {"@type": "BlogPosting" if es_articulo else "WebPage", "@id": (url or "") + "#pagina", "url": url, "name": titulo,
@@ -621,11 +691,13 @@ def completar(proyecto: Path) -> int:
                               "offers": [{"@type": "Offer", "name": l["nombre"], "price": str(l["precio"]), "priceCurrency": "USD", "url": l["url"],
                                           **({"priceSpecification": {"@type": "UnitPriceSpecification", "price": str(l["precio"]), "priceCurrency": "USD",
                                                                      "unitCode": "MON"}} if l["tipo"] == "mensual" else {})} for l in links]})
-            ld = json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False).replace("</", "<\\/")
+            ld = json.dumps({"@context": "https://schema.org", "@graph": grafo + extra}, ensure_ascii=False).replace("</", "<\\/")
             bloque += f'<script type="application/ld+json" id="{MARCA}">{ld}</script>\n'
-        elif not NEGOCIO_TIPOS.search(propio):
-            # la página trae su propio JSON-LD pero no dice quién es el negocio: se añade solo el Organization
-            ld = json.dumps({"@context": "https://schema.org"} | ORG, ensure_ascii=False).replace("</", "<\\/")
+        elif not NEGOCIO_TIPOS.search(propio) or extra:
+            # la página trae su propio JSON-LD: se añade el Organization si falta y las entidades de seo/entidad.json
+            grafo = ([] if NEGOCIO_TIPOS.search(propio) else [ORG]) + extra
+            ld = json.dumps({"@context": "https://schema.org", "@graph": grafo} if len(grafo) > 1 else {"@context": "https://schema.org"} | grafo[0],
+                            ensure_ascii=False).replace("</", "<\\/")
             bloque += f'<script type="application/ld+json" id="{MARCA}">{ld}</script>\n'
         # Vercel Web Analytics: sin cookies ni datos personales (no en sitios que prometen «sin analítica hasta decidir»)
         if ANALYTICS not in doc and not (seo_dir / "sin-analytics").exists():
